@@ -246,6 +246,12 @@ const activitySchema = z.strictObject({
   phase: z.enum(["Ongoing", "Exploration", "Archive"]),
   tags: z.array(text).min(1),
   visual: z.enum(["orbit", "grid", "wave"]),
+  cover: z.strictObject({
+    src: text.regex(/^\/images\//, "표지 이미지 경로는 /images/... 형식이어야 합니다."),
+    alt: text,
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+  }).optional(),
   featured: z.boolean().default(false),
   order: z.number().int().nonnegative(),
 });

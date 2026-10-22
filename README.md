@@ -54,6 +54,7 @@ Design-to-Data의 초기 등록 참여자는 박재규다. 공동 참여 활동�
 | `members` | 등록된 구성원의 이름 배열. 한 명 이상, 중복 불가 |
 | `tags` | 한 개 이상의 키워드 |
 | `visual` | `orbit`, `grid`, `wave` 중 하나 |
+| `cover` | 선택 사항. 실제 화면 이미지의 `src`(`/images/...`), `alt`, `width`, `height`를 지정하면 목록과 상세 표지에 표시 |
 | `featured` | 홈 노출 여부. 생략 시 `false` |
 | `order` | 0 이상의 정수. 유형 안에서 중복 불가, 작은 값부터 표시 |
 
