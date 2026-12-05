@@ -23,9 +23,19 @@
 
 변경한 파일과 차이를 확인하고, 콘텐츠나 코드 변경은 `npm run validate`로 검증한다. 커밋 요청을 받으면 같은 목적의 파일만 골라 담고 무엇을 바꿨는지 드러나는 짧은 메시지를 쓴다. 이미 작업 중이던 다른 사람의 수정은 섞지 않는다. 푸시 요청까지 받으면 대상 브랜치를 확인해 반영하고 결과를 알려 준다.
 
-커밋에 기여한 에이전트는 커밋 메시지 끝에 빈 줄을 두고 `Co-authored-by: 에이전트 이름 <이메일>` 한 줄로 자신을 공동 작성자로 명시한다. 각 에이전트는 자기 이름과 해당 도구의 공식 커밋 이메일을 사용한다. 공식 주소가 없으면 사용자에게 공동 작성자로 사용할 주소를 확인한다.
+커밋 메시지 끝에 빈 줄을 두고 실제로 기여한 에이전트마다 `Co-authored-by`를 한 줄씩 적는다. 에이전트가 이미 커밋의 작성자나 공동 작성자로 기록돼 있으면 중복해서 적지 않는다.
 
-예를 들어 Codex는 `Co-authored-by: Codex <noreply@openai.com>`을 사용한다. 이 주소는 GitHub 커밋 목록에서 `codex`로 표시된다.
+| 에이전트 | 공동 작성자로 적을 때의 예시 | GitHub에 표시되는 계정 |
+| --- | --- | --- |
+| OpenAI Codex | `Co-authored-by: Codex <noreply@openai.com>` | `codex` |
+| Claude Code | `Co-authored-by: Claude <noreply@anthropic.com>` | `claude` |
+| GitHub Copilot | `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>` | `Copilot` |
+| Grok Build (GitHub Cloud Agent) | `Co-authored-by: Grok Build <cursoragent@cursor.com>` | `cursoragent` ([공식 커밋 계정 안내](https://docs.grok.com/build/agents-window/cloud-agent/security-network#commit-author)) |
+| Google Antigravity | 사용할 공동 작성자 이메일을 확인한 뒤 `Antigravity` 이름으로 적는다. | 전용 계정 미확인 |
+
+Google의 GitHub 앱이 직접 기여한 커밋에는 각 앱의 계정이 표시된다. 기존 사례로는 [Gemini Code Assist의 `gemini-code-assist[bot]`](https://github.com/GoogleCloudSamples/client-library-samples/commit/e7aef4af8918adc439fe7cb2f45ea0158a2ca58f)과 [Jules의 `google-labs-jules[bot]`](https://github.com/BasedHardware/omi/commit/ee19799b346dbea4a3a18245ae3bc3c1029e5269)이 있다.
+
+표에 없는 에이전트는 `Co-authored-by: 에이전트 이름 <이메일>` 형식으로 자기 이름과 공식 커밋 주소를 적는다. 주소가 불분명하면 사용자에게 확인한다.
 
 ## 작업 중 지킬 사항
 
