@@ -1,3 +1,4 @@
+import { memberIdFromPath } from "./lib/activity-members.mjs";
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
@@ -253,7 +254,7 @@ const activitySchema = z.strictObject({
     height: z.number().int().positive(),
   }).optional(),
   featured: z.boolean().default(false),
-  order: z.number().int().nonnegative(),
+  order: z.number().int().nonnegative().optional(),
 });
 
 const research = defineCollection({
@@ -270,7 +271,7 @@ const projects = defineCollection({
 });
 
 const members = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/members" }),
+  loader: glob({ pattern: "**/*.md", base: "./src/content/members", generateId: ({ entry }) => memberIdFromPath(entry) }),
   schema: z.strictObject({
     name: text,
     nameEn: text,

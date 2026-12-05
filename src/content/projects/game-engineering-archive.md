@@ -6,7 +6,7 @@ code: "P—01"
 year: "2026"
 phase: "Ongoing"
 members:
-  - "송지한"
+  - "song-jihan"
 tags:
   - "Web Development"
   - "Digital Archive"
@@ -19,7 +19,6 @@ cover:
   width: 1600
   height: 900
 featured: true
-order: 1
 ---
 
 ## 프로젝트 개요
