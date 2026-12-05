@@ -1,6 +1,6 @@
 ---
 interface Props {
-  index: string;
+  index?: string;
   eyebrow: string;
   title: string;
   description?: string;
@@ -18,7 +18,7 @@ const {
 
 <header class:list={["section-heading", { "section-heading--light": light }]}>
   <div class="section-heading__meta">
-    <span>{index}</span>
+    {index && <span>{index}</span>}
     <p class="eyebrow">{eyebrow}</p>
   </div>
   <h2>{title}</h2>
@@ -42,7 +42,7 @@ const {
 
   .section-heading__meta > span {
     color: var(--muted);
-    font-size: 0.64rem;
+    font-size: var(--text-label);
     font-weight: 700;
     letter-spacing: 0.1em;
   }
@@ -52,9 +52,10 @@ const {
     margin: 0;
     font-size: clamp(2.8rem, 7vw, 8rem);
     font-weight: 600;
-    line-height: 0.93;
-    letter-spacing: -0.065em;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
     word-break: keep-all;
+    text-wrap: balance;
   }
 
   .section-heading__description {

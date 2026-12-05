@@ -6,10 +6,9 @@ import ProjectVisual from "./ProjectVisual.astro";
 
 interface Props {
   project: Activity;
-  index?: number;
 }
 
-const { project, index = 0 } = Astro.props;
+const { project } = Astro.props;
 const { data: content } = await getSiteContent();
 const { data } = project;
 ---
@@ -20,7 +19,6 @@ const { data } = project;
     aria-label={`${data.title} ${project.collection === "research" ? content.accessibility.researchViewSuffix : content.accessibility.projectViewSuffix}`}
   >
     <div class="project-card__meta">
-      <span>{String(index + 1).padStart(2, "0")}</span>
       <span>{data.code}</span>
       <span>{data.phase}</span>
     </div>
@@ -52,11 +50,11 @@ const { data } = project;
   .project-card__meta {
     display: grid;
     padding-block: 0.85rem;
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: 1fr auto;
     gap: 1rem;
     border-top: 1px solid var(--line);
     color: var(--muted);
-    font-size: 0.58rem;
+    font-size: var(--text-label);
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -70,7 +68,7 @@ const { data } = project;
   .project-card__body > p:first-child {
     margin: 0 0 0.5rem;
     color: var(--muted);
-    font-size: 0.68rem;
+    font-size: var(--text-label);
     font-style: italic;
   }
 
@@ -78,8 +76,8 @@ const { data } = project;
     margin: 0;
     font-size: clamp(1.75rem, 2.5vw, 2.75rem);
     font-weight: 600;
-    line-height: 1.05;
-    letter-spacing: -0.055em;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
     word-break: keep-all;
   }
 
@@ -102,7 +100,7 @@ const { data } = project;
     border: 1px solid var(--line);
     border-radius: 999px;
     color: var(--muted);
-    font-size: 0.52rem;
+    font-size: var(--text-label);
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;

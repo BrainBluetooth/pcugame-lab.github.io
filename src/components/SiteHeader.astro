@@ -104,7 +104,7 @@ const isActive = (href: string) =>
     padding-left: 0.9rem;
     border-left: 1px solid #555;
     color: #a9a9a4;
-    font-size: 0.56rem;
+    font-size: var(--text-label);
     font-weight: 700;
     line-height: 1.15;
     letter-spacing: 0.08em;
@@ -126,9 +126,9 @@ const isActive = (href: string) =>
     gap: 0.65rem;
     border-left: 1px solid var(--line-dark);
     color: #a6a6a1;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.02em;
     text-decoration: none;
     text-transform: uppercase;
     transition:
@@ -141,8 +141,8 @@ const isActive = (href: string) =>
   }
 
   .desktop-nav a span {
-    color: #666;
-    font-size: 0.58rem;
+    color: var(--muted-dark);
+    font-size: var(--text-label);
   }
 
   .desktop-nav a:hover,
@@ -243,14 +243,14 @@ const isActive = (href: string) =>
     }
 
     .mobile-nav nav a span {
-      color: #777;
-      font-size: 0.65rem;
+      color: var(--muted-dark);
+      font-size: var(--text-label);
     }
 
     .mobile-nav nav a[aria-current="page"]::after {
       margin-left: auto;
       content: "●";
-      font-size: 0.6rem;
+      font-size: var(--text-label);
     }
   }
 </style>

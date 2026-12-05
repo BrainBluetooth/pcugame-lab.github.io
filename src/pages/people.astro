@@ -210,7 +210,7 @@ const memberCountByYear = new Map(
     font-size: clamp(2.5rem, 6vw, 6.5rem);
     font-weight: 600;
     line-height: 1;
-    letter-spacing: -0.065em;
+    letter-spacing: -0.03em;
     word-break: keep-all;
   }
 
@@ -237,7 +237,7 @@ const memberCountByYear = new Map(
     font-size: clamp(2.5rem, 5vw, 5.5rem);
     font-weight: 600;
     line-height: 0.95;
-    letter-spacing: -0.065em;
+    letter-spacing: -0.03em;
   }
 
   .year-switcher {
@@ -273,14 +273,18 @@ const memberCountByYear = new Map(
     background: var(--ink);
   }
 
+  .year-switcher button[aria-pressed="true"] small {
+    color: var(--muted-dark);
+  }
+
   .year-switcher button span {
     font-size: 0.78rem;
     font-weight: 700;
   }
 
   .year-switcher button small {
-    color: #888;
-    font-size: 0.55rem;
+    color: var(--muted);
+    font-size: var(--text-label);
     font-weight: 700;
   }
 
@@ -366,8 +370,8 @@ const memberCountByYear = new Map(
   }
 
   .join span {
-    color: #777;
-    font-size: 0.62rem;
+    color: var(--muted-dark);
+    font-size: var(--text-label);
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -378,7 +382,7 @@ const memberCountByYear = new Map(
     font-size: clamp(3.5rem, 9vw, 10rem);
     font-weight: 600;
     line-height: 0.9;
-    letter-spacing: -0.075em;
+    letter-spacing: -0.03em;
   }
 
   .join .text-link {

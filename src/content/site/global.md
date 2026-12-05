@@ -10,19 +10,19 @@ site:
   github: "https://github.com/pcugame-lab"
   navigation:
     - href: "/"
-      label: "Home"
+      label: "홈"
       index: "00"
     - href: "/about/"
-      label: "Lab"
+      label: "연구실"
       index: "01"
     - href: "/research/"
-      label: "Research"
+      label: "연구"
       index: "02"
     - href: "/projects/"
-      label: "Projects"
+      label: "프로젝트"
       index: "03"
     - href: "/people/"
-      label: "People"
+      label: "구성원"
       index: "04"
 
 # 모든 페이지 상단의 공통 헤더
@@ -32,23 +32,22 @@ header:
     - "Laboratory"
   brandAriaLabel: "Ludic Core Laboratory 홈"
   desktopNavAriaLabel: "주요 메뉴"
-  menuLabel: "Menu"
+  menuLabel: "메뉴"
   menuOpenAriaLabel: "메뉴 열기"
   mobileNavAriaLabel: "모바일 메뉴"
 
 # 모든 페이지 하단의 공통 푸터
 footer:
-  eyebrow: "Ludic Core Laboratory"
   titleLines:
     - "재미의 핵심을"
     - "함께 연구합니다."
-  navigationLabel: "Navigate"
-  connectLabel: "Connect"
+  navigationLabel: "바로가기"
+  connectLabel: "참여·문의"
   githubLabel: "GitHub"
   # {year}와 {shortName}은 빌드할 때 실제 값으로 교체됩니다.
   copyrightTemplate: "© {year} {shortName}"
   tagline: "Researching the core of fun."
-  backToTopLabel: "Back to top ↑"
+  backToTopLabel: "맨 위로 ↑"
   backToTopAriaLabel: "페이지 맨 위로 이동"
 
 # 화면에는 보이지 않지만 스크린 리더가 읽는 공통 문구
@@ -64,7 +63,7 @@ accessibility:
   projectViewSuffix: "프로젝트 보기"
   projectVisualSuffix: "추상 그래픽"
 
-# 홈의 검은색 카드와 푸터에 표시되는 이름
+# 푸터 하단에 서명처럼 작게 표시되는 이름 (마지막 단어는 윤곽선으로 표시됩니다)
 wordmark:
   - "Ludic"
   - "Core"
@@ -84,10 +83,10 @@ lab:
       label: "프로그래밍"
       description: "지속 가능한 개발을 위하여."
   facts:
-    - label: "Question"
+    - label: "질문"
       value: "What makes play meaningful?"
-    - label: "Method"
+    - label: "방법"
       value: "Observe → Build → Verify"
-    - label: "Output"
+    - label: "결과물"
       value: "Research & Playable Things"
 ---

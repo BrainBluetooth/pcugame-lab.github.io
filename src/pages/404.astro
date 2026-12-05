@@ -42,8 +42,8 @@ const { data: content } = await getPageContent("404");
   }
 
   .not-found span {
-    color: #777;
-    font-size: 0.62rem;
+    color: var(--muted-dark);
+    font-size: var(--text-label);
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -54,7 +54,7 @@ const { data: content } = await getPageContent("404");
     font-size: clamp(5rem, 13vw, 14rem);
     font-weight: 600;
     line-height: 0.78;
-    letter-spacing: -0.085em;
+    letter-spacing: -0.035em;
   }
 
   .not-found p {

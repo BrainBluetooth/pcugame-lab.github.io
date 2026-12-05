@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { getPageContent, getSiteContent } from "../lib/content";
+import { getMemberMonogram } from "../lib/member-monogram";
 
 interface Props {
   member: CollectionEntry<"members">;
@@ -29,12 +30,11 @@ const hiddenInterestCount = data.interests.length - visibleInterests.length;
     ]}
     aria-hidden="true"
   >
-    <img
-      src={data.photo ?? "/lcl-logo.svg"}
-      alt=""
-      loading="lazy"
-      decoding="async"
-    />
+    {hasPhoto ? (
+      <img src={data.photo} alt="" loading="lazy" decoding="async" />
+    ) : (
+      <span class="member-card__monogram">{getMemberMonogram(member)}</span>
+    )}
   </div>
 
   <div class="member-card__info">
@@ -140,11 +140,16 @@ const hiddenInterestCount = data.interests.length - visibleInterests.length;
     object-fit: cover;
   }
 
-  .member-card__visual--placeholder > img {
-    width: min(52%, 14rem);
-    height: auto;
-    opacity: 0.88;
-    filter: invert(1);
+  /* No photo: a neutral monogram on paper, so it never reads as a photo. */
+  .member-card__visual--placeholder {
+    color: var(--muted);
+    background: var(--paper);
+  }
+
+  .member-card__monogram {
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
   }
 
   .member-card__info {
@@ -168,10 +173,21 @@ const hiddenInterestCount = data.interests.length - visibleInterests.length;
     justify-content: space-between;
     gap: 0.75rem;
     color: var(--muted);
-    font-size: 0.525rem;
+    font-size: var(--text-label);
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
+  }
+
+  .member-card__role > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .member-card__role > span:last-child {
+    flex: none;
   }
 
   .member-card__identity {
@@ -189,13 +205,13 @@ const hiddenInterestCount = data.interests.length - visibleInterests.length;
     font-size: 1.35rem;
     font-weight: 600;
     line-height: 1.1;
-    letter-spacing: -0.075em;
+    letter-spacing: -0.03em;
   }
 
   .member-card__name-en {
     margin: 0;
     color: var(--muted);
-    font-size: 0.625rem;
+    font-size: var(--text-label);
     font-style: italic;
   }
 
@@ -236,9 +252,9 @@ const hiddenInterestCount = data.interests.length - visibleInterests.length;
     border: 1px solid var(--line);
     border-radius: 999px;
     color: var(--muted);
-    font-size: 0.5rem;
+    font-size: var(--text-label);
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
   }
 
@@ -263,7 +279,7 @@ const hiddenInterestCount = data.interests.length - visibleInterests.length;
     padding-bottom: 0.2rem;
     gap: 0.5rem;
     border-bottom: 1px solid var(--ink);
-    font-size: 0.5875rem;
+    font-size: var(--text-label);
     font-weight: 700;
     letter-spacing: 0.08em;
     text-decoration: none;
@@ -291,7 +307,7 @@ const hiddenInterestCount = data.interests.length - visibleInterests.length;
     }
 
     .member-card__role {
-      font-size: 0.54rem;
+      font-size: var(--text-label);
     }
 
     h2 {
@@ -308,11 +324,11 @@ const hiddenInterestCount = data.interests.length - visibleInterests.length;
 
     .member-card__interests li {
       padding: 0.4rem 0.55rem;
-      font-size: 0.5rem;
+      font-size: var(--text-label);
     }
 
     .member-card__links a {
-      font-size: 0.6rem;
+      font-size: var(--text-label);
     }
 
     .member-card__visual {

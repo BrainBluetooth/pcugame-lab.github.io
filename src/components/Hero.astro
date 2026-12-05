@@ -15,9 +15,9 @@ interface Props {
   titleEn?: string;
   /** 하단 본문 설명 */
   description?: string;
-  /** 홈에서만 쓰는 스크롤 안내 링크 */
-  scrollLabel?: string;
-  scrollHref?: string;
+  /** 홈에서만 쓰는 하단 링크 (연구실 더 알아보기) */
+  linkLabel?: string;
+  linkHref?: string;
 }
 
 const {
@@ -26,8 +26,8 @@ const {
   metaSecondary,
   titleEn,
   description,
-  scrollLabel,
-  scrollHref = "#introduction",
+  linkLabel,
+  linkHref = "/about/",
 } = Astro.props;
 
 const accessibleTitle = lines.map(({ word, suffix }) => `${word}${suffix}`).join(" ");
@@ -42,10 +42,23 @@ const isStacked = lines.length > 1;
   <div class="hero__grid" aria-hidden="true"></div>
   <CoreMark class="hero__core" />
 
-  <div class="hero__meta">
-    <p>{metaPrimary}</p>
-    <p>{metaSecondary}</p>
-  </div>
+  {
+    isStacked && (
+      <p class="hero__affiliation">
+        <span>{metaPrimary}</span>
+        <span>{metaSecondary}</span>
+      </p>
+    )
+  }
+
+  {
+    !isStacked && (
+      <div class="hero__meta">
+        <p>{metaPrimary}</p>
+        <p>{metaSecondary}</p>
+      </div>
+    )
+  }
 
   <div class="hero__titleblock">
     <h1 id="hero-title" class="hero__title" aria-label={accessibleTitle}>
@@ -65,15 +78,21 @@ const isStacked = lines.length > 1;
   </div>
 
   <div class="hero__bottom">
-    {description && <p class="hero__description">{description}</p>}
     {
-      scrollLabel && (
-        <a class="hero__scroll" href={scrollHref}>
-          <span>{scrollLabel}</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3v17M5 13l7 7 7-7" />
-          </svg>
-        </a>
+      (description || linkLabel) && (
+        <div class="hero__lede">
+          {description && <p class="hero__description">{description}</p>}
+          {
+            linkLabel && (
+              <a class="text-link hero__link" href={linkHref}>
+                {linkLabel}
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M2 10h15M11 4l6 6-6 6" fill="none" stroke="currentColor" />
+                </svg>
+              </a>
+            )
+          }
+        </div>
       )
     }
   </div>
@@ -137,9 +156,11 @@ const isStacked = lines.length > 1;
     width: 100%;
     max-width: var(--content-width);
     margin-inline: auto;
+    flex-wrap: wrap;
     justify-content: space-between;
-    color: #747470;
-    font-size: 0.6rem;
+    gap: 0.5rem 1.5rem;
+    color: var(--muted-dark);
+    font-size: var(--text-label);
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -177,10 +198,10 @@ const isStacked = lines.length > 1;
     margin-block: clamp(4rem, 8vh, 7rem) 0;
   }
 
-  /* 단일 줄(서브페이지)은 자간을 좁혀 원래 PageHero 조판을 유지합니다. */
+  /* 단일 줄(서브페이지)은 행간을 좁혀 원래 PageHero 조판을 유지합니다. 한글 획이 붙지 않도록 자간은 -0.035em까지만 좁힙니다. */
   .hero:not(.hero--stacked) .hero__title {
-    line-height: 0.82;
-    letter-spacing: -0.09em;
+    line-height: 0.86;
+    letter-spacing: -0.035em;
   }
 
   .hero__line {
@@ -261,8 +282,6 @@ const isStacked = lines.length > 1;
   .hero__description {
     max-width: 52rem;
     margin: 0;
-    justify-self: end;
-    grid-column: 2;
     color: #b9b9b4;
     font-size: clamp(0.95rem, 1.3vw, 1.15rem);
     line-height: 1.75;
@@ -270,28 +289,96 @@ const isStacked = lines.length > 1;
     word-break: keep-all;
   }
 
-  /* 스크롤 링크는 항상 마지막 열 오른쪽 끝에 붙습니다. */
-  .hero__scroll {
-    display: inline-flex;
-    padding: 0.9rem 0;
-    align-items: center;
+  .hero__lede {
+    display: grid;
     justify-self: end;
-    gap: 1.25rem;
     grid-column: 2;
-    border-bottom: 1px solid #555;
-    color: #999;
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.11em;
-    text-decoration: none;
-    text-transform: uppercase;
+    justify-items: end;
+    gap: 1.5rem;
   }
 
-  .hero__scroll svg {
-    width: 1rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
+  .hero__link {
+    color: var(--white);
+  }
+
+  .hero__link:focus-visible {
+    outline-color: var(--white);
+  }
+
+  /*
+   * Home: the one place large type is allowed. A shorter, quieter hero than the
+   * full-screen original — no orbit circle, smaller title, affiliation and the
+   * lab sentence on the closing line.
+   */
+  /* 홈: 소속 → 타이틀 → 소개·링크 순서로 쌓아 높이를 내용만큼만 씁니다. */
+  .hero--stacked {
+    min-height: 0;
+    padding-block: clamp(1.75rem, 3vw, 2.75rem) clamp(2rem, 3.5vw, 3rem);
+    grid-template-rows: auto auto auto;
+    align-content: start;
+  }
+
+  /* 코어 마크를 감싸는 큰 원 */
+  .hero--stacked::after {
+    top: 50%;
+    right: calc(6% + clamp(13rem, 27vw, 30rem) / 2);
+    bottom: auto;
+    width: clamp(28rem, 58vw, 64rem);
+    transform: translate(50%, -50%);
+    border-color: #2a2a2a;
+  }
+
+  .hero--stacked .hero__title {
+    font-size: clamp(2.6rem, 5.6vw, 5.5rem);
+  }
+
+  .hero--stacked :global(.hero__core) {
+    top: 50%;
+    width: clamp(13rem, 27vw, 30rem);
+    height: clamp(13rem, 27vw, 30rem);
+    color: #2c2c2a;
+  }
+
+  .hero--stacked .hero__titleblock {
+    margin-block: clamp(1.25rem, 2.25vw, 2.25rem) clamp(1.25rem, 2.25vw, 2rem);
+  }
+
+  .hero__affiliation {
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    color: #c9c9c4;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .hero__affiliation span + span {
+    color: var(--muted-dark);
+    font-weight: 500;
+  }
+
+  .hero--stacked .hero__bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .hero--stacked .hero__lede {
+    grid-column: 1;
+    justify-self: start;
+    justify-items: start;
+    gap: 0.75rem;
+  }
+
+  /* 콘텐츠의 줄바꿈(\n)을 그대로 보여 줍니다. */
+  .hero--stacked .hero__description {
+    white-space: pre-line;
+    max-width: 34rem;
+    color: #c4c4bf;
+    font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+    text-align: left;
   }
 
   @media (max-width: 60rem) {
@@ -304,10 +391,6 @@ const isStacked = lines.length > 1;
   @media (max-width: 48rem) {
     .hero {
       padding-top: 1rem;
-    }
-
-    .hero__meta p:last-child {
-      display: none;
     }
 
     :global(.hero__core) {
@@ -346,7 +429,7 @@ const isStacked = lines.length > 1;
     .hero__word em {
       top: 8%;
       right: -0.38rem;
-      font-size: 0.5rem;
+      font-size: var(--text-label);
       letter-spacing: 0.1em;
     }
 
@@ -360,9 +443,10 @@ const isStacked = lines.length > 1;
       row-gap: 1rem;
     }
 
-    .hero__description,
-    .hero__scroll {
+    .hero__lede {
       grid-column: auto;
+      justify-self: stretch;
+      justify-items: start;
     }
 
     .hero__description {
@@ -373,8 +457,30 @@ const isStacked = lines.length > 1;
       justify-self: start;
     }
 
-    .hero__scroll {
-      justify-self: end;
+    .hero--stacked {
+      min-height: 0;
+    }
+
+    .hero--stacked .hero__title {
+      font-size: clamp(2.4rem, 11vw, 3.4rem);
+    }
+
+    .hero--stacked :global(.hero__core) {
+      top: 2.75rem;
+      right: -8%;
+      width: 58vw;
+      height: 58vw;
+      transform: none;
+    }
+
+    .hero--stacked .hero__titleblock {
+      margin-block: 2rem 1.75rem;
+    }
+
+    .hero--stacked::after {
+      top: calc(2.75rem + 29vw);
+      right: calc(-8% + 29vw);
+      width: 100vw;
     }
   }
 

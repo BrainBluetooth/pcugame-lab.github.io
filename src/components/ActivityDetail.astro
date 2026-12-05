@@ -57,7 +57,7 @@ const nextProject = projects.length > 1 ? projects[(currentIndex + 1) % projects
     </header>
 
     <div class:list={["project-detail__visual", "container", { "project-detail__visual--screenshot": project.data.cover }]}>
-      <ProjectVisual visual={project.data.visual} label={project.data.code} cover={project.data.cover} />
+      <ProjectVisual visual={project.data.visual} label={project.data.code} cover={project.data.cover} eager />
     </div>
 
     <section class="project-detail__content section">
@@ -145,8 +145,8 @@ const nextProject = projects.length > 1 ? projects[(currentIndex + 1) % projects
   .project-detail__crumb {
     display: flex;
     gap: 0.65rem;
-    color: #777;
-    font-size: 0.62rem;
+    color: var(--muted-dark);
+    font-size: var(--text-label);
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -182,7 +182,7 @@ const nextProject = projects.length > 1 ? projects[(currentIndex + 1) % projects
     font-size: var(--hero-title-size);
     font-weight: 600;
     line-height: 1.15;
-    letter-spacing: -0.055em;
+    letter-spacing: -0.03em;
     word-break: keep-all;
     overflow-wrap: anywhere;
     text-wrap: balance;
@@ -214,8 +214,8 @@ const nextProject = projects.length > 1 ? projects[(currentIndex + 1) % projects
 
   .project-detail__summary dt {
     margin-bottom: 0.7rem;
-    color: #666;
-    font-size: 0.56rem;
+    color: var(--muted-dark);
+    font-size: var(--text-label);
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -297,7 +297,7 @@ const nextProject = projects.length > 1 ? projects[(currentIndex + 1) % projects
     border: 1px solid var(--line);
     border-radius: 999px;
     color: var(--muted);
-    font-size: 0.55rem;
+    font-size: var(--text-label);
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -320,8 +320,8 @@ const nextProject = projects.length > 1 ? projects[(currentIndex + 1) % projects
   }
 
   .next-project span {
-    color: #777;
-    font-size: 0.6rem;
+    color: var(--muted-dark);
+    font-size: var(--text-label);
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -330,8 +330,8 @@ const nextProject = projects.length > 1 ? projects[(currentIndex + 1) % projects
   .next-project strong {
     font-size: clamp(2.8rem, 7vw, 8rem);
     font-weight: 600;
-    line-height: 0.95;
-    letter-spacing: -0.07em;
+    line-height: 1;
+    letter-spacing: -0.03em;
   }
 
   .next-project i {

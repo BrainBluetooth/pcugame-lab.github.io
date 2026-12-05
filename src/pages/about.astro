@@ -87,7 +87,7 @@ const { Content } = await render(aboutContent);
   .manifesto__label {
     margin: 0 0 2rem;
     color: var(--muted);
-    font-size: 0.62rem;
+    font-size: var(--text-label);
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -98,9 +98,10 @@ const { Content } = await render(aboutContent);
     margin: 0;
     font-size: clamp(3rem, 7.8vw, 9rem);
     font-weight: 600;
-    line-height: 0.98;
-    letter-spacing: -0.07em;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
     word-break: keep-all;
+    text-wrap: balance;
   }
 
   .manifesto__facts {
@@ -126,7 +127,7 @@ const { Content } = await render(aboutContent);
   .manifesto__facts dt {
     margin-bottom: 1.5rem;
     color: var(--muted);
-    font-size: 0.58rem;
+    font-size: var(--text-label);
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -153,7 +154,7 @@ const { Content } = await render(aboutContent);
     align-items: flex-start;
     gap: 1.5rem;
     color: var(--muted);
-    font-size: 0.62rem;
+    font-size: var(--text-label);
     font-weight: 700;
   }
 
@@ -180,8 +181,8 @@ const { Content } = await render(aboutContent);
   .principles article > div {
     display: flex;
     justify-content: space-between;
-    color: #777;
-    font-size: 0.58rem;
+    color: var(--muted-dark);
+    font-size: var(--text-label);
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -192,7 +193,7 @@ const { Content } = await render(aboutContent);
     font-size: clamp(3rem, 6vw, 7rem);
     font-weight: 600;
     line-height: 0.85;
-    letter-spacing: -0.07em;
+    letter-spacing: -0.04em;
   }
 
   .principles article > p {

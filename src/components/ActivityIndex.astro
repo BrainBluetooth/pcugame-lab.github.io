@@ -11,10 +11,10 @@ const [activities, { data: content }] = await Promise.all([getActivities(kind), 
   <Hero {...content.hero} />
   <section class="research-index section">
     <div class="container">
-      <header class="research-index__header"><p class="eyebrow">{content.listEyebrow}</p></header>
+      <header class="research-index__header"><h2 class="eyebrow">{content.listEyebrow}</h2></header>
       {activities.length > 0 ? (
         <div class="research-index__grid">
-          {activities.map((project, index) => <ProjectCard project={project} index={index} />)}
+          {activities.map((project) => <ProjectCard project={project} />)}
         </div>
       ) : <p>{content.emptyLabel}</p>}
     </div>

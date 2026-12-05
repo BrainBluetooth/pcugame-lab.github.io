@@ -3,6 +3,7 @@ import { render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import { getMembers, getMemberActivities, getPageContent } from "../../lib/content";
+import { getMemberMonogram } from "../../lib/member-monogram";
 export async function getStaticPaths() {
   return (await getMembers()).map((member) => ({params: {id: member.id}, props: {member}}));
 }
@@ -19,7 +20,7 @@ const history = [...data.positions].sort((a, b) => b.year - a.year);
     <div class="container">
       <a href="/people/">← {content.profile.backLabel}</a>
       <div class="profile__intro">
-        <img src={data.photo ?? "/lcl-logo.svg"} alt="" />
+        {data.photo ? <img src={data.photo} alt="" /> : <span class="profile__monogram" aria-hidden="true">{getMemberMonogram(member)}</span>}
         <div>
           <p>{data.nameEn}</p>
           <h1>{data.name}</h1>
@@ -43,7 +44,7 @@ const history = [...data.positions].sort((a, b) => b.year - a.year);
       <div class="container">
         <h2 class="activity-heading">{kind === "research" ? content.profile.researchLabel : content.profile.projectsLabel}</h2>
         {activities[kind].length > 0 ? <div class="activity-grid">
-          {activities[kind].map((project, index) => <ProjectCard project={project} index={index} />)}
+          {activities[kind].map((project) => <ProjectCard project={project} />)}
         </div> : <p>{kind === "research" ? content.profile.emptyResearchLabel : content.profile.emptyProjectsLabel}</p>}
       </div>
     </section>
@@ -52,7 +53,8 @@ const history = [...data.positions].sort((a, b) => b.year - a.year);
 <style>
   a { color: inherit; text-underline-offset: .25em; }
   .profile__intro { display: grid; grid-template-columns: minmax(10rem, 18rem) 1fr; gap: clamp(2rem, 5vw, 5rem); margin-block: 4rem; align-items: start; }
-  img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  img, .profile__monogram { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .profile__monogram { display: grid; place-items: center; border: 1px solid var(--line-dark); color: var(--muted-dark); font-size: 2.5rem; font-weight: 600; letter-spacing: 0.08em; }
   h1 { margin-block: .5rem 2rem; font-size: clamp(3rem, 7vw, 6rem); }
   h2 { font-size: clamp(1.5rem, 3vw, 2.5rem); }
   .profile__bio { line-height: 1.8; }
@@ -62,5 +64,5 @@ const history = [...data.positions].sort((a, b) => b.year - a.year);
   .profile__history li { display: flex; flex-wrap: wrap; gap: 1rem 2rem; border-top: 1px solid #444; padding-block: 1rem; }
   .activity-heading { margin-bottom: 3rem; }
   .activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
-  @media (max-width: 48rem) { .profile__intro, .activity-grid { grid-template-columns: 1fr; } img { max-width: 16rem; } }
+  @media (max-width: 48rem) { .profile__intro, .activity-grid { grid-template-columns: 1fr; } img, .profile__monogram { max-width: 16rem; } }
 </style>
