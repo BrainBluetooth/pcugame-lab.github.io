@@ -23,7 +23,9 @@
 
 변경한 파일과 차이를 확인하고, 콘텐츠나 코드 변경은 `npm run validate`로 검증한다. 커밋 요청을 받으면 같은 목적의 파일만 골라 담고 무엇을 바꿨는지 드러나는 짧은 메시지를 쓴다. 이미 작업 중이던 다른 사람의 수정은 섞지 않는다. 푸시 요청까지 받으면 대상 브랜치를 확인해 반영하고 결과를 알려 준다.
 
-도우미는 커밋 메시지 끝에 빈 줄을 두고 자신을 공동 작성자로 명시한다. Codex는 `Co-authored-by: Codex <noreply@openai.com>`을 사용해 GitHub 커밋 목록에 `codex`로 표시되도록 한다. Claude는 `Co-authored-by: Claude <noreply@anthropic.com>`을 사용한다.
+커밋에 기여한 에이전트는 커밋 메시지 끝에 빈 줄을 두고 `Co-authored-by: 에이전트 이름 <이메일>` 한 줄로 자신을 공동 작성자로 명시한다. 각 에이전트는 자기 이름과 해당 도구의 공식 커밋 이메일을 사용한다. 공식 주소가 없으면 사용자에게 공동 작성자로 사용할 주소를 확인한다.
+
+예를 들어 Codex는 `Co-authored-by: Codex <noreply@openai.com>`을 사용한다. 이 주소는 GitHub 커밋 목록에서 `codex`로 표시된다.
 
 ## 작업 중 지킬 사항
 
