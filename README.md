@@ -1,113 +1,138 @@
-# LCL — Ludic Core Laboratory
+# LCL 홈페이지
 
-Ludic Core Laboratory의 Astro 기반 정적 웹사이트다. 연구실 소개, 연구, 프로젝트와 구성원 정보는 Markdown으로 관리한다.
+<p align="center">
+  <img src="./logo.webp" width="180" height="180" alt="Ludic Core Laboratory 로고">
+</p>
 
-## 실행 및 검증
+<p align="center">
+  <a href="https://github.com/pcugame-lab/pcugame-lab.github.io/stargazers"><img src="https://img.shields.io/github/stars/pcugame-lab/pcugame-lab.github.io?style=flat&amp;label=Stars" alt="GitHub 스타 수"></a>
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&amp;logoColor=white" alt="언어: TypeScript">
+  <img src="https://img.shields.io/badge/Astro-BC52EE?logo=astro&amp;logoColor=white" alt="프레임워크: Astro">
+  <img src="https://img.shields.io/badge/GitHub_Pages-222222?logo=githubpages&amp;logoColor=white" alt="배포: GitHub Pages">
+</p>
 
-```bash
-npm install
-npm run dev            # http://localhost:4321
-npm run test           # 참여자 연결 및 활동 분류 회귀 테스트
-npm run content:check  # 콘텐츠 및 구성원 참조 검사
-npm run check          # 콘텐츠와 Astro/TypeScript 검사
-npm run build          # dist/에 정적 사이트 생성
-npm run site:check     # 생성 HTML의 내부 링크 및 구조 검사
-npm run validate       # 테스트, 검사, 빌드, 생성 사이트 검사
-```
+## 프로젝트를 추가할 때
 
-## 콘텐츠 위치
+1. **프로젝트 파일을 만듭니다.** 게임, 앱, 웹사이트 등 개발한 작품은 `src/content/projects/`에 등록합니다. 예를 들어 `puzzle-game.md`를 추가하면 홈페이지의 **Projects** 메뉴에 작품이 표시되고, 상세 페이지 주소는 `/projects/puzzle-game/`이 됩니다.
+2. **아래 양식에 작품 정보를 적습니다.** 두 `---` 사이에 국문·영문 제목, 한 줄 소개, 연도, 진행 상태, 태그를 적습니다. `code`는 `P—02`처럼 프로젝트 폴더에서 아직 쓰지 않은 번호로 바꿉니다. `members`에는 참여자의 개인 페이지 주소에 쓰인 ID를 한 줄에 한 명씩 적습니다. 구성원 ID는 `src/content/members/`를 기준으로 파일 경로에서 `.md`를 빼고 영문을 소문자로 바꾼 값입니다. 예를 들어 송지한의 파일은 `song-jihan.md`이므로 `members`에 `song-jihan`을 적습니다.
+3. **개발한 내용을 소개합니다.** 본문에 개발 목표, 구현한 기능, 참여자가 맡은 일, 현재 진행 상황을 적습니다. 마지막에는 게임을 실행하거나 영상을 보고 소스 코드를 확인할 수 있는 링크를 넣습니다.
 
-| 콘텐츠 | 위치 | 표시 위치 |
-| --- | --- | --- |
-| 사이트 공통 정보 | `src/content/site/global.md` | 헤더, 푸터, 공통 메타데이터 |
-| 페이지별 문구 | `src/content/pages/*.md` | 각 페이지의 제목·안내·빈 목록 문구 |
-| 연구 | `src/content/research/*.md` | 홈, 연구 목록, `/research/파일명/` |
-| 프로젝트 | `src/content/projects/*.md` | 홈, 프로젝트 목록, `/projects/파일명/` |
-| 구성원 | `src/content/members/*.md` | 홈, 조직도, `/people/구성원ID/` |
-| 작성 양식 | `docs/templates/*.md` | 사이트에 미노출 |
-| 초기 가상 연구 예시 | `docs/examples/*.md` | 사이트에 미노출 |
+**프로젝트 양식**
 
-연구는 연구 질문·접근 방법·결과 중심으로, 프로젝트는 개발 목표·구현·결과물 중심으로 작성한다. 저장 폴더에 따라 유형을 구분한다. `.astro` 파일의 수정 없이 Markdown 추가로 상세 페이지를 생성한다.
-
-## 연구·프로젝트 등록
-
-1. [연구 양식](docs/templates/research.md) 또는 [프로젝트 양식](docs/templates/projects.md)을 해당 콘텐츠 폴더로 복사한다. 파일명은 영문 소문자·숫자·하이픈으로 구성한다.
-2. 제목, 영문 제목, 요약, 연도, 상태, 태그와 본문을 실제 내용으로 작성한다. 양식의 참여자 이름과 안내 문장은 반드시 대체한다.
-3. `members`에 구성원 파일의 `name`을 정확하게 입력한다. 이름 앞뒤 공백은 제거하며 부분 일치나 유사 이름 검색은 수행하지 않는다.
-4. `npm run validate`로 검증한다.
-
-```yaml
-members:
-  - "박재규"
-```
-
-Design-to-Data의 초기 등록 참여자는 박재규다. 공동 참여 활동은 `members` 배열에 실제 참여자를 추가한다. 입력 순서는 표시 순서이며, 첫 참여자를 책임자나 주저자로 해석하지 않는다.
-
-참여자 이름은 구성원 엔트리와 연결하고, 개인 페이지의 참여 연구·프로젝트 목록은 자동으로 생성한다. 구성원 파일에 활동 목록을 중복 작성하지 않는다. 개인 페이지는 직책 연도와 관계없이 전체 참여 이력을 표시한다.
-
-| 필드 | 작성 기준 |
-| --- | --- |
-| `title`, `titleEn`, `summary` | 비어 있지 않은 제목·영문 제목·요약 |
-| `code` | 연구 `R—01`, 프로젝트 `P—01` 형식. 유형 안에서 고유한 값 |
-| `year` | `"2026"`과 같은 네 자리 문자열 |
-| `phase` | `Exploration`(탐색), `Ongoing`(진행 중), `Archive`(보관) |
-| `members` | 등록된 구성원의 이름 배열. 한 명 이상, 중복 불가 |
-| `tags` | 한 개 이상의 키워드 |
-| `visual` | `orbit`, `grid`, `wave` 중 하나 |
-| `cover` | 선택 사항. 실제 화면 이미지의 `src`(`/images/...`), `alt`, `width`, `height`를 지정하면 목록과 상세 표지에 표시 |
-| `featured` | 홈 노출 여부. 생략 시 `false` |
-| `order` | 0 이상의 정수. 유형 안에서 중복 불가, 작은 값부터 표시 |
-
-진행 상태와 결과의 검증 수준은 별개다. 계획, 구현 내용과 측정 결과를 본문에서 구분하고, 결과물·논문·저장소 링크는 Markdown 링크로 기재한다.
-
-미등록 이름, 중복 참여자와 빈 명단은 콘텐츠 검사와 직접 빌드에서 오류로 처리한다. 구성원 이름 변경 시 해당 이름을 참조한 활동도 함께 갱신한다. 동명이인은 현재 지원하지 않으며 구성원 이름 중복을 오류로 처리한다. 구성원 파일명을 변경하면 개인 페이지 주소도 변경된다.
-
-## 구성원 등록
-
-`src/content/members/영문-이름.md`를 추가한다.
-
-```md
+```astro
 ---
-name: "이름"
-nameEn: "English Name"
-photo: "/images/members/name.jpg"
+title: "실제 프로젝트 제목"
+titleEn: "English Title"
+summary: "실제 활동의 목표와 내용을 요약한다."
+code: "P—01"
+year: "2026"
+phase: "Ongoing"
+members:
+  - "구성원-ID"
+tags:
+  - "분야"
+visual: "grid"
+featured: false
+---
+
+## 개발 목표
+
+실제 내용을 기재한다.
+
+## 구현 내용
+
+실제 내용을 기재한다.
+
+## 참여 내용
+
+실제 내용을 기재한다.
+
+## 진행 현황
+
+실제 내용을 기재한다.
+
+## 결과물 링크
+
+실제 내용을 기재한다.
+```
+
+## 연구를 추가할 때
+
+1. **연구 파일을 만듭니다.** 연구 질문과 실험 결과는 `src/content/research/`에 등록합니다. 예를 들어 `rendering-study.md`를 추가하면 홈페이지의 **Research** 메뉴에 연구가 표시되고, 상세 페이지 주소는 `/research/rendering-study/`가 됩니다.
+2. **아래 양식에 연구 정보를 적습니다.** 국문·영문 제목, 한 줄 소개, 연도, 진행 상태, 태그를 채웁니다. `code`는 `R—06`처럼 연구 폴더에서 아직 쓰지 않은 번호로 바꾸고, `members`에는 참여자의 구성원 ID를 표시할 순서대로 적습니다.
+3. **연구 질문과 결과를 작성합니다.** 본문에는 무엇을 알아보려 했는지, 어떤 방법을 썼는지, 지금까지 무엇을 확인했는지 적습니다. 이어서 살펴볼 질문이 있다면 후속 과제에 적습니다.
+
+**연구 양식**
+
+```astro
+---
+title: "실제 연구 제목"
+titleEn: "English Title"
+summary: "실제 활동의 목표와 내용을 요약한다."
+code: "R—01"
+year: "2026"
+phase: "Ongoing"
+members:
+  - "구성원-ID"
+tags:
+  - "분야"
+visual: "grid"
+featured: false
+---
+
+## 연구 질문
+
+실제 내용을 기재한다.
+
+## 접근 방법
+
+실제 내용을 기재한다.
+
+## 진행 현황 및 결과
+
+실제 내용을 기재한다.
+
+## 후속 과제
+
+실제 내용을 기재한다.
+```
+
+프로젝트와 연구 모두 홈에 소개하려면 `featured: true`로 설정합니다. 표시 순서(`order`)는 보통 생략합니다. 표지를 넣으려면 이미지를 `public/images/` 아래에 저장하고 `cover`에 이미지 경로, 대체 문구, 가로·세로 크기를 적습니다. 아직 프로필이 없는 참여자는 아래 절차로 등록합니다.
+
+## 구성원을 추가할 때
+
+1. **프로필 파일을 만듭니다.** `src/content/members/`에 `hong-gildong.md`처럼 새 파일을 만듭니다. 이 예시에서 구성원 ID는 `hong-gildong`이고 개인 페이지 주소는 `/people/hong-gildong/`입니다.
+2. **아래 예시를 새 구성원의 정보로 바꿉니다.** `name`에는 한글 이름, `nameEn`에는 영문 이름, `interests`에는 관심 분야를 적습니다. `positions`에는 활동 연도와 그해의 역할을 적습니다. 다음 해에도 활동하면 같은 파일에 연도만 한 항목 더 추가합니다. 자기소개와 사진·연락처는 새 구성원이 공개할 내용으로 바꿉니다.
+3. **참여한 프로젝트나 연구를 연결합니다.** 해당 프로젝트 또는 연구 파일의 `members`에 새 구성원 ID를 추가하면 개인 페이지에도 참여 이력이 표시됩니다.
+
+**구성원 프로필 예시**
+
+```astro
+---
+name: "송지한"
+nameEn: "Jihan Song"
+monogram: "SJH"
+photo: "/images/members/song-jihan.webp"
 interests:
-  - "Game Design"
+  - "Code Agents"
+  - "Web Development"
 positions:
   - year: 2026
     role: "Researcher"
     group: "Undergraduate"
     level: "member"
-github: "https://github.com/username"
+  - year: 2025
+    role: "Researcher"
+    group: "Undergraduate"
+    level: "member"
+github: "https://github.com/bipolarrr"
 ---
 
-자유로운 자기소개 문장.
+모든 프로그램을 쉽게 만들 방법을 탐구합니다.
 ```
 
-자기소개는 개인의 자유로운 문체를 유지한다. `photo`, `github`, `website`, `email`, `monogram`은 선택 항목이다. 사진을 생략하면 연구실 아이콘을 표시한다. 사진은 `public/images/members/`에 저장한다. 관심 분야가 없으면 `interests: []`로 작성한다.
+## 등록을 마칠 때
 
-`positions`는 연도별 직책 이력이며 같은 연도를 중복 입력할 수 없다. `group`은 `Undergraduate` 또는 `Graduate Student`, `level`은 `leadership` 또는 `member`를 사용한다. 직책명은 `role`에 작성한다. 조직도는 기존 직책 우선순위와 이름순 정렬을 유지한다.
-
-## 배포
-
-`main` 브랜치에 push하면 GitHub Actions가 PNG를 WebP로 변환하고 `npm run validate` 통과 후 변환 결과를 자동 커밋하여 GitHub Pages로 배포한다. 저장소의 **Settings → Pages → Source**는 **GitHub Actions**로 설정한다.
-
-### 이미지 변환
-
-```bash
-npm run images:optimize  # PNG → WebP, 정적 참조 경로 수정, 원본 삭제
-npm run validate        # 변환 후 사이트 검증
-git add -A              # 원하는 변경 범위를 확인한 뒤 스테이징
-```
-
-Git에서 추적 중인 파일과 `.gitignore`에 포함되지 않은 새 파일의 PNG를 변환한다. 기본 설정은 `quality: 82`, `alphaQuality: 100`, `effort: 4`이며 해상도와 투명도를 유지하는 손실 압축이다. 설정은 `scripts/optimize-images.mjs`에서 변경한다. 모든 이미지의 변환·디코딩 확인과 참조 수정이 완료된 뒤 PNG를 삭제한다. 기존 WebP와의 파일명 충돌, 손상된 PNG 또는 애니메이션 PNG가 있으면 변경 전에 중단한다.
-
-Markdown, Astro, CSS, JS/TS, JSON 등의 상대 경로와 `public/` 이미지의 `/images/...` 정적 경로를 수정한다. 외부 URL은 유지한다. 문자열 조합으로 생성하는 동적 경로는 직접 수정해야 한다. 아주 작은 PNG는 WebP 변환 후 크기가 증가할 수 있다.
-
-**Git 이력의 용량 증가를 예방하려면 PNG를 처음 커밋하기 전에 변환해야 한다.** push 후 CI에서 삭제한 PNG는 이전 커밋에 남는다. 기존 이력의 용량 감소에는 별도 이력 재작성이 필요하며, 이 자동화는 이력을 재작성하지 않는다. [GitHub의 대용량 파일 및 이력 삭제 안내](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)를 참조한다.
-
-로컬에서 `npm run images:hooks`를 한 번 실행하면 PNG 추가·수정 커밋을 차단하는 훅을 활성화한다. 차단 시 변환 명령을 실행한 뒤 WebP, 참조 변경, PNG 삭제를 다시 스테이징한다. 이 설정은 해당 clone에만 적용되며 기존 `core.hooksPath` 설정을 대체하므로 다른 훅을 사용하는 경우 해당 훅에 `node scripts/check-png-staging.mjs`를 통합한다.
-
-CI는 `main`에서만 실행하며 `contents: write` 권한으로 변환 결과를 push한다. 브랜치 보호 규칙이 자동 push를 금지하면 해당 단계에서 실패하므로 커밋 전에 로컬 변환을 수행한다. 실행 중 `main`에 새 커밋이 추가되면 이전 실행의 push는 실패할 수 있으며, 후속 실행에서 최신 상태를 처리한다. 자동 커밋은 [새 push 워크플로를 실행하지 않으므로](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow) 같은 실행에서 검증한 사이트를 배포한다.
-
-기존 가상 연구 3개는 `docs/examples/`에 보관하며 공개 사이트에 포함하지 않는다. Design-to-Data의 기존 본문과 주소는 유지한다.
+1. **이미지를 확인합니다.** 새 이미지는 파일당 **1 MiB 이하**로 준비합니다. 긴 변은 작품 이미지 **2048px 이하**, 구성원 사진 **1200px 이하**입니다. PNG는 커밋 전에 `npm run images:optimize`로 WebP로 변환합니다. 이 명령은 해상도를 유지하므로 큰 사진은 먼저 줄입니다.
+2. **로컬에서 확인합니다.** 저장소를 처음 내려받았다면 `npm install`과 `npm run images:hooks`를 차례로 한 번 실행합니다. 작성한 뒤 `npm run validate`로 검사하고, `npm run dev`로 사이트를 열어 이름·사진·링크를 확인합니다.
+3. **작성한 파일을 커밋하고 푸시합니다.** Markdown 파일과 실제로 사용할 이미지를 함께 올립니다. `main`에 반영되면 GitHub Actions가 검사와 빌드를 거쳐 사이트를 배포합니다.
