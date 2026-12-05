@@ -23,6 +23,8 @@
 
 변경한 파일과 차이를 확인하고, 콘텐츠나 코드 변경은 `npm run validate`로 검증한다. 커밋 요청을 받으면 같은 목적의 파일만 골라 담고 무엇을 바꿨는지 드러나는 짧은 메시지를 쓴다. 이미 작업 중이던 다른 사람의 수정은 섞지 않는다. 푸시 요청까지 받으면 대상 브랜치를 확인해 반영하고 결과를 알려 준다.
 
+도우미는 커밋 메시지 끝에 빈 줄을 두고 자신을 공동 작성자로 명시한다. Codex는 `Co-authored-by: Codex <noreply@openai.com>`을 사용해 GitHub 커밋 목록에 `codex`로 표시되도록 한다. Claude는 `Co-authored-by: Claude <noreply@anthropic.com>`을 사용한다.
+
 ## 작업 중 지킬 사항
 
 - **콘텐츠를 화면 코드에 직접 입력하지 않는다.** 구성원은 `src/content/members/`, 프로젝트는 `src/content/projects/`, 연구는 `src/content/research/`의 Markdown 파일에 작성한다. 한 항목을 등록하기 위해 홈이나 목록 컴포넌트에 같은 내용을 다시 적지 않는다.
