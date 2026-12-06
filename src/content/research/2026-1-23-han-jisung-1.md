@@ -13,6 +13,10 @@ tags:
   - "Optimization"
 visual: "orbit"
 featured: false
+links:
+  - label: "DBpia 논문 보기"
+    href: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12870213"
+    kind: "paper"
 ---
 
 ## 서론

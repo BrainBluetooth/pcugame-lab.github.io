@@ -1,7 +1,9 @@
 ---
 import { render } from "astro:content";
 import Hero from "../components/Hero.astro";
-import SectionHeading from "../components/SectionHeading.astro";
+import JoinSection from "../components/JoinSection.astro";
+import PageToc from "../components/PageToc.astro";
+import PrinciplesList from "../components/PrinciplesList.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getPageContent, getSiteContent } from "../lib/content";
 
@@ -9,7 +11,8 @@ const [siteContent, aboutContent] = await Promise.all([
   getSiteContent(),
   getPageContent("about"),
 ]);
-const { Content } = await render(aboutContent);
+const { Content, headings } = await render(aboutContent);
+const { lab } = siteContent.data;
 ---
 
 <BaseLayout
@@ -20,17 +23,15 @@ const { Content } = await render(aboutContent);
     lines={aboutContent.data.hero.lines}
     metaPrimary={aboutContent.data.hero.metaPrimary}
     metaSecondary={aboutContent.data.hero.metaSecondary}
-    titleEn={aboutContent.data.hero.titleEn}
     description={aboutContent.data.hero.description}
   />
 
-  <section class="manifesto section">
-    <div class="container">
-      <p class="manifesto__label">{aboutContent.data.manifestoLabel}</p>
-      <p class="manifesto__statement">{siteContent.data.lab.statement}</p>
+  <section class="manifesto section" aria-labelledby="manifesto-title">
+    <div class="container manifesto__inner">
+      <h2 id="manifesto-title" class="manifesto__statement">{lab.statement}</h2>
       <dl class="manifesto__facts">
         {
-          siteContent.data.lab.facts.map((fact) => (
+          lab.facts.map((fact) => (
             <div>
               <dt>{fact.label}</dt>
               <dd>{fact.value}</dd>
@@ -42,167 +43,108 @@ const { Content } = await render(aboutContent);
   </section>
 
   <section class="about-copy section">
-    <div class="about-copy__inner container">
-      <aside>
-        <span>{aboutContent.data.bodyMeta.index}</span>
-        <p class="eyebrow">{aboutContent.data.bodyMeta.eyebrow}</p>
-      </aside>
+    <div class="container about-copy__inner">
+      <PageToc headings={headings} />
       <article class="prose">
         <Content />
       </article>
     </div>
   </section>
 
-  <section class="principles section section--dark">
+  <section class="principles-section section" aria-labelledby="principles-title">
     <div class="container">
-      <SectionHeading
-        index={aboutContent.data.principles.index}
-        eyebrow={aboutContent.data.principles.eyebrow}
+      <PrinciplesList
         title={aboutContent.data.principles.title}
-        light
+        titleId="principles-title"
+        principles={lab.principles}
       />
-      <div class="principles__grid">
-        {
-          siteContent.data.lab.principles.map((principle, index) => (
-            <article>
-              <div>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <span>{principle.label}</span>
-              </div>
-              <h2>{principle.title}</h2>
-              <p>{principle.description}</p>
-            </article>
-          ))
-        }
-      </div>
     </div>
   </section>
+
+  <JoinSection surface="paper" />
 </BaseLayout>
 
 <style>
+  /* 연구실의 한 문장을 섹션 제목보다 한 단계 크게, 세 가지 사실은 그 아래 3열로 둡니다. */
   .manifesto {
     background: var(--white);
+    border-bottom: 1px solid var(--line);
   }
 
-  .manifesto__label {
-    margin: 0 0 2rem;
-    color: var(--muted);
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  .manifesto__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+    gap: 2rem clamp(2rem, 4vw, 4rem);
+    align-items: start;
   }
 
   .manifesto__statement {
-    max-width: 90rem;
     margin: 0;
-    font-size: clamp(3rem, 7.8vw, 9rem);
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
     font-weight: 600;
-    line-height: 1.02;
-    letter-spacing: -0.03em;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
     word-break: keep-all;
     text-wrap: balance;
   }
 
   .manifesto__facts {
     display: grid;
-    margin: clamp(5rem, 10vw, 10rem) 0 0;
-    grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid var(--line);
+    margin: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
   }
 
   .manifesto__facts > div {
-    padding: 1.5rem 1.5rem 0 0;
-    border-right: 1px solid var(--line);
+    padding: 1rem 1.25rem 0.25rem 0;
   }
 
-  .manifesto__facts > div:not(:first-child) {
-    padding-left: 1.5rem;
-  }
-
-  .manifesto__facts > div:last-child {
-    border-right: 0;
+  .manifesto__facts > div + div {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--line);
   }
 
   .manifesto__facts dt {
-    margin-bottom: 1.5rem;
     color: var(--muted);
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 600;
   }
 
   .manifesto__facts dd {
-    margin: 0;
-    font-size: clamp(1rem, 1.7vw, 1.5rem);
-    line-height: 1.35;
+    margin: 0.4rem 0 0;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.45;
   }
 
   .about-copy {
     background: var(--paper);
   }
 
+  /* 본문은 위 3열 목록과 같은 시작선에 맞춥니다. */
   .about-copy__inner {
     display: grid;
-    grid-template-columns: minmax(12rem, 0.5fr) minmax(0, 1.5fr);
-    gap: 3rem;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+    gap: 0 clamp(2rem, 4vw, 4rem);
   }
 
-  .about-copy aside {
-    display: flex;
-    align-items: flex-start;
-    gap: 1.5rem;
-    color: var(--muted);
-    font-size: var(--text-label);
-    font-weight: 700;
+  .about-copy .prose {
+    grid-column: 2;
   }
 
-  .about-copy aside p {
-    color: var(--ink);
+  .principles-section {
+    background: var(--white);
   }
 
-  .principles__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid var(--line-dark);
-    border-left: 1px solid var(--line-dark);
-  }
+  @media (max-width: 60rem) {
+    .manifesto__inner,
+    .about-copy__inner {
+      grid-template-columns: 1fr;
+    }
 
-  .principles article {
-    display: flex;
-    min-height: 34rem;
-    padding: 1.75rem;
-    flex-direction: column;
-    border-right: 1px solid var(--line-dark);
-    border-bottom: 1px solid var(--line-dark);
-  }
-
-  .principles article > div {
-    display: flex;
-    justify-content: space-between;
-    color: var(--muted-dark);
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .principles h2 {
-    margin: auto 0 1.5rem;
-    font-size: clamp(3rem, 6vw, 7rem);
-    font-weight: 600;
-    line-height: 0.85;
-    letter-spacing: -0.04em;
-  }
-
-  .principles article > p {
-    max-width: 25rem;
-    margin: 0;
-    color: #aaa;
-    font-size: 0.95rem;
-    line-height: 1.75;
-    word-break: keep-all;
+    .about-copy .prose {
+      grid-column: 1;
+    }
   }
 
   @media (max-width: 48rem) {
@@ -211,23 +153,17 @@ const { Content } = await render(aboutContent);
     }
 
     .manifesto__facts > div,
-    .manifesto__facts > div:not(:first-child) {
-      padding: 1.5rem 0 2rem;
-      border-right: 0;
+    .manifesto__facts > div + div {
+      display: grid;
+      padding: 0.9rem 0;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      gap: 1rem;
+      border-left: 0;
       border-bottom: 1px solid var(--line);
     }
 
-    .about-copy__inner {
-      grid-template-columns: 1fr;
-      gap: 4rem;
-    }
-
-    .principles__grid {
-      grid-template-columns: 1fr;
-    }
-
-    .principles article {
-      min-height: 27rem;
+    .manifesto__facts dd {
+      margin: 0;
     }
   }
 </style>

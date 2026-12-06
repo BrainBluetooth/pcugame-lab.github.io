@@ -154,10 +154,10 @@ const isActive = (href: string) =>
   .desktop-nav a[aria-current="page"]::after {
     position: absolute;
     right: 1.25rem;
-    bottom: -0.25rem;
+    bottom: 0;
     left: 1.25rem;
-    height: 0.5rem;
-    background: var(--white);
+    height: 3px;
+    background: var(--accent-dark);
     content: "";
   }
 
@@ -249,6 +249,7 @@ const isActive = (href: string) =>
 
     .mobile-nav nav a[aria-current="page"]::after {
       margin-left: auto;
+      color: var(--accent-dark);
       content: "●";
       font-size: var(--text-label);
     }

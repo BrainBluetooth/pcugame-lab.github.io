@@ -19,6 +19,16 @@ cover:
   width: 2048
   height: 1152
 featured: true
+links:
+  - label: "아카이브 바로가기"
+    href: "https://pcugame.github.io/"
+    kind: "demo"
+  - label: "소스 코드 저장소"
+    href: "https://github.com/pcugame/pcugame.github.io-infra"
+    kind: "repo"
+  - label: "설치·운영 가이드"
+    href: "https://github.com/pcugame/pcugame.github.io-infra/tree/main/docs/guide"
+    kind: "docs"
 ---
 
 ## 프로젝트 개요

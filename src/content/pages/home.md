@@ -24,14 +24,31 @@ hero:
 method:
   title: "재미를 만드는 세 가지 관점을 연결합니다."
 
-# 최근 활동: featured: true로 표시한 연구와 프로젝트를 한 목록으로 보여 줍니다.
+# 최근 활동: featured: true로 표시한 활동 중 하나를 대표로 소개합니다.
 activity:
   title: "최근 활동"
   researchLabel: "연구"
   projectLabel: "프로젝트"
   researchLinkLabel: "모든 연구 보기"
   projectsLinkLabel: "모든 프로젝트 보기"
+  detailLabel: "자세히 보기"
   emptyLabel: "홈에 표시할 활동이 아직 없습니다."
+
+news:
+  title: "최근 소식"
+  items:
+    - date: "2026"
+      category: "논문"
+      title: "「Unity SRP Batcher 활성화에 따른 텍스처 아틀라스의 성능 영향 분석」 DBpia 등재"
+      href: "/research/2026-1-23-han-jisung-1/"
+    - date: "2026"
+      category: "연구"
+      title: "자연어 기획서 기반 Unity 씬 생성 파이프라인 Design-to-Data 연구 진행"
+      href: "/research/design-to-data/"
+    - date: "2026"
+      category: "프로젝트"
+      title: "배재대학교 게임공학과 역대 산출물 아카이브 구축 진행"
+      href: "/projects/game-engineering-archive/"
 
 # 구성원: 연구실장을 먼저, 나머지 구성원은 이름과 직책만 보여 줍니다.
 people:

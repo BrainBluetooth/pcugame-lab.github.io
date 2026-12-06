@@ -24,7 +24,6 @@ const pageHeroSchema = z.strictObject({
   lines: z.array(heroLineSchema).min(1),
   metaPrimary: text,
   metaSecondary: text,
-  titleEn: text,
   description: text,
 });
 
@@ -87,12 +86,9 @@ const site = defineCollection({
     accessibility: z.strictObject({
       skipLinkLabel: text,
       memberInterestsLabel: text,
-      memberInterestsMoreLabel: text,
       projectKeywordsLabel: text,
       researchKeywordsLabel: text,
-      researchViewSuffix: text,
       participantsLabel: text,
-      projectViewSuffix: text,
       projectVisualSuffix: text,
     }),
     wordmark: z.array(text).min(1),
@@ -100,6 +96,19 @@ const site = defineCollection({
       statement: text,
       principles: z.array(principleSchema).length(3),
       facts: z.array(factSchema).length(3),
+      join: z.strictObject({
+        title: text,
+        description: text,
+        items: z.array(factSchema).min(1),
+        primaryAction: z.strictObject({
+          label: text,
+          href: text,
+        }),
+        secondaryAction: z.strictObject({
+          label: text,
+          href: text,
+        }).optional(),
+      }),
     }),
   }),
 });
@@ -122,7 +131,19 @@ const homePageSchema = z.strictObject({
     projectLabel: text,
     researchLinkLabel: text,
     projectsLinkLabel: text,
+    detailLabel: text,
     emptyLabel: text,
+  }),
+  news: z.strictObject({
+    title: text,
+    items: z.array(
+      z.strictObject({
+        date: text,
+        category: text,
+        title: text,
+        href: text.optional(),
+      }),
+    ),
   }),
   people: z.strictObject({
     title: text,
@@ -139,14 +160,7 @@ const aboutPageSchema = z.strictObject({
   page: z.literal("about"),
   seo: seoSchema,
   hero: pageHeroSchema,
-  manifestoLabel: text,
-  bodyMeta: z.strictObject({
-    index: text,
-    eyebrow: text,
-  }),
   principles: z.strictObject({
-    index: text,
-    eyebrow: text,
     title: text,
   }),
 });
@@ -155,13 +169,11 @@ const researchPageSchema = z.strictObject({
   page: z.literal("research"),
   seo: seoSchema,
   hero: pageHeroSchema,
-  listEyebrow: text,
   emptyLabel: text,
   detail: z.strictObject({
     breadcrumbLabel: text,
     yearLabel: text,
     statusLabel: text,
-    noteLabel: text,
     nextLabel: text,
     nextAriaPrefix: text,
   }),
@@ -173,9 +185,6 @@ const peoplePageSchema = z.strictObject({
   page: z.literal("people"),
   seo: seoSchema,
   hero: pageHeroSchema,
-  introEyebrow: text,
-  introLines: z.array(text).length(2),
-  organizationEyebrow: text,
   organizationTitle: text,
   yearSelectorAriaLabel: text,
   yearCountSuffix: text,
@@ -184,15 +193,10 @@ const peoplePageSchema = z.strictObject({
   leadershipLabel: text,
   membersLabel: text,
   emptyLabel: text,
-  joinEyebrow: text,
-  joinTitleLines: z.array(text).length(2),
-  joinLinkLabel: text,
   profile: z.strictObject({
     historyLabel: text,
     researchLabel: text,
     projectsLabel: text,
-    emptyResearchLabel: text,
-    emptyProjectsLabel: text,
     backLabel: text,
   }),
   memberLinks: z.strictObject({
@@ -232,6 +236,15 @@ const activitySchema = z.strictObject({
   year: text.regex(/^\d{4}$/, "연도는 네 자리 숫자여야 합니다."),
   phase: z.enum(["Ongoing", "Exploration", "Archive"]),
   tags: z.array(text).min(1),
+  links: z
+    .array(
+      z.strictObject({
+        label: text,
+        href: z.url(),
+        kind: z.enum(["demo", "paper", "repo", "docs"]).optional(),
+      }),
+    )
+    .optional(),
   visual: z.enum(["orbit", "grid", "wave"]),
   cover: z.strictObject({
     src: text.regex(/^\/images\//, "표지 이미지 경로는 /images/... 형식이어야 합니다."),

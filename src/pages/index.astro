@@ -1,6 +1,9 @@
 ---
 import Hero from "../components/Hero.astro";
+import ActivityList from "../components/ActivityList.astro";
+import JoinSection from "../components/JoinSection.astro";
 import ProjectVisual from "../components/ProjectVisual.astro";
+import PrinciplesList from "../components/PrinciplesList.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {
   getFeaturedActivities,
@@ -21,7 +24,7 @@ const [siteContent, homeContent, research, projects, members] = await Promise.al
   getFeaturedActivities("projects"),
   getMembers(),
 ]);
-const { hero, method, activity, people } = homeContent.data;
+const { hero, method, activity, news, people } = homeContent.data;
 const { lab, accessibility } = siteContent.data;
 
 // 연구와 프로젝트를 한 목록으로 합치고, 최신 연도부터 보여 줍니다(같은 해는 각 목록의 순서 유지).
@@ -29,6 +32,10 @@ const activities = [...research, ...projects]
   .map((entry, position) => ({ entry, position }))
   .sort((a, b) => b.entry.data.year.localeCompare(a.entry.data.year) || a.position - b.position)
   .map(({ entry }) => entry);
+const featuredActivity = activities.find((item) => Boolean(item.data.cover)) ?? activities[0];
+const otherActivities = activities.filter((item) => item !== featuredActivity);
+const typeLabels = { research: activity.researchLabel, projects: activity.projectLabel };
+const hasNews = news.items.length > 0;
 
 // 가장 최근 연도에 직책이 있는 사람을 현재 구성원으로 봅니다.
 const latestYear = Math.max(
@@ -54,86 +61,122 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
     linkHref="/about/"
   />
 
-  <section class="method home-section" aria-labelledby="method-title">
-    <div class="container method__inner">
-      <h2 id="method-title" class="home-section__title">{method.title}</h2>
-      <dl class="method__list">
-        {
-          lab.principles.map((principle) => (
-            <div>
-              <dt>
-                <span>{principle.label}</span>
-                <span lang="en">{principle.title}</span>
-              </dt>
-              <dd>{principle.description}</dd>
-            </div>
-          ))
-        }
-      </dl>
+  <section class="method section" aria-labelledby="method-title">
+    <div class="container">
+      <PrinciplesList title={method.title} titleId="method-title" principles={lab.principles} />
     </div>
   </section>
 
-  <section class="activity home-section" id="activity" aria-labelledby="activity-title">
+  <section class="activity section" id="activity" aria-labelledby="activity-title">
     <div class="container">
       <header class="home-section__header">
-        <h2 id="activity-title" class="home-section__title">{activity.title}</h2>
+        <h2 id="activity-title" class="section-title">{activity.title}</h2>
         <nav class="home-section__links" aria-label={activity.title}>
-          <a href="/research/">{activity.researchLinkLabel} <span aria-hidden="true">→</span></a>
-          <a href="/projects/">{activity.projectsLinkLabel} <span aria-hidden="true">→</span></a>
+          <a href="/research/">
+            {activity.researchLinkLabel}
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M2 10h15M11 4l6 6-6 6" fill="none" stroke="currentColor"></path>
+            </svg>
+          </a>
+          <a href="/projects/">
+            {activity.projectsLinkLabel}
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M2 10h15M11 4l6 6-6 6" fill="none" stroke="currentColor"></path>
+            </svg>
+          </a>
         </nav>
       </header>
 
-      {activities.length === 0 ? (
-        <p class="activity__empty">{activity.emptyLabel}</p>
-      ) : (
-        <ol class="activity__list" role="list">
-          {activities.map((entry) => (
-            <li class="activity-row">
-              <div class="activity-row__thumb">
-                <ProjectVisual visual={entry.data.visual} label={entry.data.code} cover={entry.data.cover} />
-              </div>
-              <div class="activity-row__main">
-                <h3>
-                  <a href={`/${entry.collection}/${entry.id}/`}>{entry.data.title}</a>
-                </h3>
-                <p class="activity-row__summary">{entry.data.summary}</p>
-                {entry.participants.length > 0 && (
-                  <p class="activity-row__people">
-                    <span>{accessibility.participantsLabel}</span>
-                    {entry.participants.map((member) => member.data.name).join(", ")}
-                  </p>
-                )}
-              </div>
-              <p class="activity-row__meta">
-                <span class="activity-row__type">
-                  {entry.collection === "research" ? activity.researchLabel : activity.projectLabel}
-                </span>
-                <span>{entry.data.year}</span>
-                <span lang="en">{entry.data.phase}</span>
-              </p>
-              <span class="activity-row__arrow" aria-hidden="true">
-                <svg viewBox="0 0 20 20">
-                  <path d="M2 10h15M11 4l6 6-6 6" fill="none" stroke="currentColor"></path>
-                </svg>
+      {featuredActivity ? (
+        <article class="activity-spotlight">
+          <div class="activity-spotlight__visual">
+            <ProjectVisual
+              visual={featuredActivity.data.visual}
+              label={featuredActivity.data.code}
+              cover={featuredActivity.data.cover}
+            />
+          </div>
+          <div class="activity-spotlight__body">
+            <p class="activity-spotlight__meta">
+              <span>{typeLabels[featuredActivity.collection]}</span>
+              <span>{featuredActivity.data.year}</span>
+              <span class:list={{ "is-ongoing": featuredActivity.data.phase.toLowerCase() === "ongoing" }} lang="en">
+                {featuredActivity.data.phase}
               </span>
-            </li>
-          ))}
-        </ol>
+            </p>
+            <h3 class="activity-spotlight__title">
+              <a href={`/${featuredActivity.collection}/${featuredActivity.id}/`}>{featuredActivity.data.title}</a>
+            </h3>
+            <p class="activity-spotlight__summary">{featuredActivity.data.summary}</p>
+            {featuredActivity.participants.length > 0 && (
+              <p class="activity-spotlight__people">
+                <strong>{accessibility.participantsLabel}</strong>
+                {featuredActivity.participants.map(({ data }) => data.name).join(", ")}
+              </p>
+            )}
+            <ul class="activity-spotlight__tags" role="list" aria-label={featuredActivity.collection === "research"
+              ? accessibility.researchKeywordsLabel
+              : accessibility.projectKeywordsLabel}>
+              {featuredActivity.data.tags.map((tag) => <li lang="en">{tag}</li>)}
+            </ul>
+            <p class="activity-spotlight__action" aria-hidden="true">
+              {activity.detailLabel}
+              <svg viewBox="0 0 20 20">
+                <path d="M2 10h15M11 4l6 6-6 6" fill="none" stroke="currentColor"></path>
+              </svg>
+            </p>
+          </div>
+        </article>
+      ) : (
+        <p class="activity__empty">{activity.emptyLabel}</p>
       )}
+      {otherActivities.length > 0 && <ActivityList items={otherActivities} typeLabels={typeLabels} />}
     </div>
   </section>
 
-  <section class="people home-section" aria-labelledby="people-title">
+  {hasNews && (
+    <section class="news section" aria-labelledby="news-title">
+      <div class="news__inner container">
+        <h2 id="news-title" class="section-title">{news.title}</h2>
+        <ol class="news-list" role="list">
+          {news.items.map(({ date, category, title, href }) => {
+            const Row = href ? "a" : "div";
+            return (
+              <li>
+                <Row class="news-list__row" href={href}>
+                  <span class="news-list__date">{date}</span>
+                  <span class="news-list__category">{category}</span>
+                  <span class="news-list__title">{title}</span>
+                  {href && (
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M2 10h15M11 4l6 6-6 6" fill="none" stroke="currentColor"></path>
+                    </svg>
+                  )}
+                </Row>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  <section class:list={["people section", { "people--white": !hasNews }]} aria-labelledby="people-title">
     <div class="container">
       <header class="home-section__header">
         <div>
-          <h2 id="people-title" class="home-section__title">
+          <h2 id="people-title" class="section-title">
             {people.title} <span class="people__count">{memberCount}</span>
           </h2>
           <p class="home-section__description">{people.description}</p>
         </div>
         <nav class="home-section__links" aria-label={people.title}>
-          <a href="/people/">{people.linkLabel} <span aria-hidden="true">→</span></a>
+          <a href="/people/">
+            {people.linkLabel}
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M2 10h15M11 4l6 6-6 6" fill="none" stroke="currentColor"></path>
+            </svg>
+          </a>
         </nav>
       </header>
 
@@ -192,14 +235,12 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
       </div>
     </div>
   </section>
+
+  <JoinSection surface={hasNews ? "white" : "paper"} />
 </BaseLayout>
 
 <style>
   /* Calm home: the hero carries the only display type; sections share one title size. */
-  .home-section {
-    padding-block: clamp(3.5rem, 6vw, 5.5rem);
-  }
-
   .home-section__header {
     display: flex;
     margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
@@ -207,16 +248,6 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
     align-items: flex-end;
     justify-content: space-between;
     gap: 1rem 2rem;
-  }
-
-  .home-section__title {
-    margin: 0;
-    font-size: clamp(1.5rem, 2.4vw, 2.25rem);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    word-break: keep-all;
-    text-wrap: balance;
   }
 
   .home-section__description {
@@ -248,186 +279,22 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
     transition: text-decoration-color 200ms ease;
   }
 
-  .home-section__links a:hover {
-    text-decoration-color: currentColor;
+  .home-section__links svg {
+    width: 0.9em;
   }
 
-  /* Method: a compact three-column definition list */
+  .home-section__links a:hover {
+    text-decoration-color: var(--accent);
+  }
+
   .method {
     background: var(--white);
     border-bottom: 1px solid var(--line);
   }
 
-  .method__inner {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
-    gap: 2rem clamp(2rem, 4vw, 4rem);
-    align-items: start;
-  }
-
-  .method__list {
-    display: grid;
-    margin: 0;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1px solid var(--ink);
-  }
-
-  .method__list > div {
-    padding: 1rem 1.25rem 0.25rem 0;
-  }
-
-  .method__list > div + div {
-    padding-left: 1.25rem;
-    border-left: 1px solid var(--line);
-  }
-
-  /* Korean word first, the English word as a grey second line. */
-  .method__list dt {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    font-size: 1.3rem;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-
-  .method__list dt span[lang="en"] {
-    color: var(--muted);
-    font-size: 1rem;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-
-  .method__list dd {
-    margin: 0.5rem 0 0;
-    color: #484844;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    word-break: keep-all;
-  }
-
   /* Recent activity: one list for research and projects */
   .activity {
     background: var(--paper);
-  }
-
-  .activity__list {
-    border-top: 1px solid var(--ink);
-  }
-
-  .activity-row {
-    position: relative;
-    display: grid;
-    padding-block: 1.5rem;
-    grid-template-columns: 9rem minmax(0, 1fr) 8rem 2rem;
-    gap: 0.75rem 2rem;
-    align-items: start;
-    border-bottom: 1px solid var(--line);
-    transition: background 200ms ease;
-  }
-
-  .activity-row:hover {
-    background: rgb(5 5 5 / 3%);
-  }
-
-  /* Thumbnail: the cover if there is one, otherwise the activity's line drawing. */
-  .activity-row__thumb {
-    align-self: start;
-  }
-
-  .activity-row__thumb :global(.project-visual) {
-    aspect-ratio: 16 / 10;
-  }
-
-  .activity-row__thumb :global(.project-visual__label) {
-    display: none;
-  }
-
-  .activity-row__type {
-    flex-basis: 100%;
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  .activity-row h3 {
-    margin: 0;
-    font-size: clamp(1.15rem, 1.6vw, 1.4rem);
-    font-weight: 600;
-    line-height: 1.35;
-    letter-spacing: -0.015em;
-    word-break: keep-all;
-  }
-
-  .activity-row h3 a {
-    text-decoration: none;
-  }
-
-  /* The whole row is one target; the title link stretches over it. */
-  .activity-row h3 a::after {
-    position: absolute;
-    inset: 0;
-    content: "";
-  }
-
-  .activity-row h3 a:focus-visible {
-    outline: none;
-  }
-
-  .activity-row:has(h3 a:focus-visible) {
-    outline: 2px solid var(--ink);
-    outline-offset: 2px;
-  }
-
-  .activity-row__summary {
-    max-width: 46rem;
-    margin: 0.5rem 0 0;
-    color: #484844;
-    font-size: 0.95rem;
-    line-height: 1.65;
-    word-break: keep-all;
-  }
-
-  .activity-row__people {
-    margin: 0.6rem 0 0;
-    color: var(--muted);
-    font-size: 0.85rem;
-  }
-
-  .activity-row__people span {
-    margin-right: 0.5rem;
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  .activity-row__meta {
-    display: flex;
-    margin: 0;
-    padding-top: 0.3rem;
-    flex-wrap: wrap;
-    gap: 0.25rem 0.75rem;
-    color: var(--muted);
-    font-size: 0.85rem;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .activity-row__meta span:nth-child(2) {
-    color: var(--ink);
-  }
-
-  .activity-row__arrow {
-    display: grid;
-    padding-top: 0.35rem;
-    justify-items: end;
-  }
-
-  .activity-row__arrow svg {
-    width: 1.1rem;
-    transition: transform 250ms var(--ease-out);
-  }
-
-  .activity-row:hover .activity-row__arrow svg {
-    transform: translateX(0.25rem);
   }
 
   .activity__empty {
@@ -437,8 +304,205 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
     color: var(--muted);
   }
 
-  /* People: lead first, then a dense grid */
+  .activity-spotlight {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+    padding-block: clamp(1.75rem, 3vw, 2.5rem);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .activity-spotlight + :global(.activity-list) {
+    border-top: 0;
+  }
+
+  .activity-spotlight__visual :global(.project-visual) {
+    aspect-ratio: 16 / 9;
+  }
+
+  .activity-spotlight__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .activity-spotlight__meta {
+    display: flex;
+    margin: 0;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .activity-spotlight__meta span:first-child,
+  .activity-spotlight__people strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .is-ongoing::before {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 0.4em;
+    border-radius: 50%;
+    background: var(--accent);
+    vertical-align: 0.12em;
+    content: "";
+  }
+
+  .activity-spotlight__title {
+    margin: 0.5rem 0 0;
+    font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    word-break: keep-all;
+    text-wrap: balance;
+  }
+
+  .activity-spotlight__title a {
+    text-decoration: none;
+  }
+
+  .activity-spotlight__title a::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: "";
+  }
+
+  .activity-spotlight__title a:focus-visible {
+    outline: none;
+  }
+
+  .activity-spotlight:has(.activity-spotlight__title a:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
+
+  .activity-spotlight__summary {
+    max-width: 38rem;
+    margin: 0.65rem 0 0;
+    color: #484844;
+    line-height: 1.65;
+    word-break: keep-all;
+  }
+
+  .activity-spotlight__people {
+    margin: 0.85rem 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .activity-spotlight__people strong {
+    margin-right: 0.5rem;
+  }
+
+  .activity-spotlight__tags {
+    display: flex;
+    margin-top: 0.35rem;
+    flex-wrap: wrap;
+    gap: 0.2rem 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .activity-spotlight__tags li:not(:last-child)::after {
+    margin-inline: 0.5rem;
+    color: var(--line);
+    content: "/";
+  }
+
+  .activity-spotlight__action {
+    display: inline-flex;
+    margin: auto 0 0;
+    padding-top: 1rem;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .activity-spotlight__action svg,
+  .news-list__row svg {
+    width: 1rem;
+    transition: transform 250ms var(--ease-out);
+  }
+
+  .activity-spotlight:hover .activity-spotlight__action svg,
+  .activity-spotlight:focus-within .activity-spotlight__action svg,
+  .news-list__row:hover svg,
+  .news-list__row:focus-visible svg {
+    transform: translateX(0.25rem);
+  }
+
+  .news {
+    background: var(--white);
+  }
+
+  .news__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+    gap: 2rem clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+
+  .news-list {
+    border-top: 1px solid var(--ink);
+  }
+
+  .news-list__row {
+    display: grid;
+    padding-block: 1rem;
+    grid-template-columns: 3rem 4.25rem minmax(0, 1fr) 1.25rem;
+    gap: 0.35rem clamp(0.75rem, 2vw, 1.75rem);
+    align-items: baseline;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    transition: background 200ms ease;
+  }
+
+  a.news-list__row:hover,
+  a.news-list__row:focus-visible {
+    background: rgb(5 5 5 / 3%);
+  }
+
+  .news-list__date,
+  .news-list__category {
+    font-size: 0.85rem;
+  }
+
+  .news-list__date {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .news-list__category {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .news-list__title {
+    font-weight: 500;
+    line-height: 1.45;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .news-list__row svg {
+    align-self: center;
+  }
+
   .people {
+    background: var(--paper);
+  }
+
+  .people--white {
     background: var(--white);
   }
 
@@ -594,62 +658,25 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
   }
 
   @media (max-width: 60rem) {
-    .method__inner {
-      grid-template-columns: 1fr;
-    }
-
+    .activity-spotlight,
+    .news__inner,
     .people__body {
       grid-template-columns: 1fr;
     }
   }
 
   @media (max-width: 48rem) {
-    .method__list {
-      grid-template-columns: 1fr;
+    .news-list__row {
+      grid-template-columns: max-content minmax(0, 1fr) 1.25rem;
     }
 
-    .method__list > div,
-    .method__list > div + div {
-      display: grid;
-      padding: 0.9rem 0;
-      grid-template-columns: 7.5rem minmax(0, 1fr);
-      gap: 1rem;
-      border-left: 0;
-      border-bottom: 1px solid var(--line);
+    .news-list__title {
+      grid-column: 1 / 3;
+      grid-row: 2;
     }
 
-    .method__list dt {
-      flex-direction: column;
-      gap: 0.1rem;
-    }
-
-    .method__list dd {
-      margin: 0;
-    }
-
-    /* Phone: thumbnail beside type, year and status; the text runs full width below. */
-    .activity-row {
-      grid-template-columns: 6.5rem minmax(0, 1fr) 1.25rem;
-      gap: 0.85rem 1rem;
-    }
-
-    .activity-row__thumb,
-    .activity-row__meta,
-    .activity-row__arrow {
-      grid-row: 1;
-      padding-top: 0;
-    }
-
-    .activity-row__meta {
-      align-self: center;
-    }
-
-    .activity-row__arrow {
-      align-self: center;
-    }
-
-    .activity-row__main {
-      grid-column: 1 / -1;
+    .news-list__row svg {
+      grid-column: 3;
       grid-row: 2;
     }
 

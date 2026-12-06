@@ -55,12 +55,9 @@ accessibility:
   skipLinkLabel: "본문으로 이동"
   memberInterestsLabel: "관심 연구 분야"
   # {count}는 카드에 표시되지 않은 나머지 태그 수로 교체됩니다.
-  memberInterestsMoreLabel: "외 {count}개"
   projectKeywordsLabel: "프로젝트 키워드"
   researchKeywordsLabel: "연구 키워드"
-  researchViewSuffix: "연구 보기"
   participantsLabel: "참여자"
-  projectViewSuffix: "프로젝트 보기"
   projectVisualSuffix: "추상 그래픽"
 
 # 푸터 하단에 서명처럼 작게 표시되는 이름 (마지막 단어는 윤곽선으로 표시됩니다)
@@ -89,4 +86,20 @@ lab:
       value: "Observe → Build → Verify"
     - label: "결과물"
       value: "Research & Playable Things"
+  join:
+    title: "함께 연구하기"
+    description: "배재대학교 게임공학과에서 재미의 핵심을 함께 탐구하고 직접 만들 구성원과 협업 문의를 환영합니다."
+    items:
+      - label: "소속"
+        value: "배재대학교 게임공학과"
+      - label: "관심 분야"
+        value: "게임 디자인 · 플레이어 경험 · 게임 공학 · 프로그래밍"
+      - label: "문의"
+        value: "GitHub 또는 구성원 페이지의 연락처를 통해 문의할 수 있습니다."
+    primaryAction:
+      label: "구성원 연락처 보기"
+      href: "/people/"
+    secondaryAction:
+      label: "LCL GitHub 열기"
+      href: "https://github.com/pcugame-lab"
 ---

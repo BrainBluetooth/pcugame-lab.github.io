@@ -10,18 +10,9 @@ hero:
     - word: "연구실"
   metaPrimary: "01"
   metaSecondary: "About LCL"
-  titleEn: "About the Lab"
   description: "Ludic Core Laboratory를 소개합니다."
 
-manifestoLabel: "Our Point of View"
-
-bodyMeta:
-  index: "01 — 03"
-  eyebrow: "LCL Manifesto"
-
 principles:
-  index: "02"
-  eyebrow: "Our Process"
   title: "재미를 만드는 세 가지 관점을 연결합니다."
 ---
 
@@ -29,7 +20,7 @@ principles:
 
 게임을 켜게 만드는 호기심, 한 번 더 시도하게 만드는 긴장, 플레이가 끝난 뒤에도 남는 감정. Ludic Core Laboratory는 이 작은 순간들이 어떻게 하나의 경험이 되는지 탐구합니다.
 
-우리는 게임 디자인, 플레이어 경험, 창의적 기술을 가로지르며 **“왜 재미있는가”**라는 질문을 구체적인 설계와 실험으로 연결합니다. 완성된 답보다 더 좋은 질문을 찾고, 그 질문을 직접 플레이할 수 있는 형태로 만드는 일을 중요하게 생각합니다.
+우리는 게임 디자인, 플레이어 경험, 창의적 기술을 가로지르며 “**왜 재미있는가**”라는 질문을 구체적인 설계와 실험으로 연결합니다. 완성된 답보다 더 좋은 질문을 찾고, 그 질문을 직접 플레이할 수 있는 형태로 만드는 일을 중요하게 생각합니다.
 
 ## 우리가 일하는 방식
 
