@@ -367,9 +367,12 @@ const isStacked = lines.length > 1;
       transform: none;
     }
 
-    .hero--stacked::after,
-    .hero--stacked .hero__orbit {
+    .hero--stacked::after {
       top: calc(2.75rem + 29vw);
+    }
+
+    .hero__orbit {
+      display: none;
     }
 
     .hero--stacked .hero__title {

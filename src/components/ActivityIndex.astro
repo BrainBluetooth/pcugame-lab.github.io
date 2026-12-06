@@ -6,13 +6,27 @@ import { getPageContent, getActivities, type ActivityKind } from "../lib/content
 interface Props { kind: ActivityKind }
 const { kind } = Astro.props;
 const [activities, { data: content }] = await Promise.all([getActivities(kind), getPageContent(kind)]);
+const ongoingCount = activities.filter(({ data }) => data.phase.toLowerCase() === "ongoing").length;
 ---
 <BaseLayout title={content.seo.title} description={content.seo.description}>
   <Hero {...content.hero} />
   <section class="activity-index section">
     <div class="container">
       {activities.length > 0 ? (
-        <ActivityList items={activities} headingLevel={2} showTags />
+        <>
+          <p class="activity-index__status">
+            <span>{content.countTemplate.replace("{count}", String(activities.length))}</span>
+            {ongoingCount > 0 && (
+              <>
+                <span class="activity-index__separator" aria-hidden="true">/</span>
+                <span class="activity-index__ongoing">
+                  {content.ongoingTemplate.replace("{count}", String(ongoingCount))}
+                </span>
+              </>
+            )}
+          </p>
+          <ActivityList items={activities} headingLevel={2} showTags />
+        </>
       ) : <p class="activity-index__empty">{content.emptyLabel}</p>}
     </div>
   </section>
@@ -21,6 +35,31 @@ const [activities, { data: content }] = await Promise.all([getActivities(kind), 
 <style>
   .activity-index {
     background: var(--paper);
+  }
+
+  .activity-index__status {
+    display: flex;
+    margin: 0 0 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .activity-index__separator {
+    color: var(--line);
+  }
+
+  .activity-index__ongoing::before {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 0.4em;
+    border-radius: 50%;
+    background: var(--accent);
+    vertical-align: 0.12em;
+    content: "";
   }
 
   .activity-index__empty {

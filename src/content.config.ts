@@ -75,6 +75,7 @@ const site = defineCollection({
       navigationLabel: text,
       connectLabel: text,
       githubLabel: text,
+      peopleContactLabel: text,
       copyrightTemplate: text.refine(
         (value) => value.includes("{year}") && value.includes("{shortName}"),
         "저작권 문구에는 {year}와 {shortName}이 모두 필요합니다.",
@@ -165,11 +166,18 @@ const aboutPageSchema = z.strictObject({
   }),
 });
 
+const activityCountTemplate = text.refine(
+  (value) => value.includes("{count}"),
+  "활동 건수 문구에는 {count}가 필요합니다.",
+);
+
 const researchPageSchema = z.strictObject({
   page: z.literal("research"),
   seo: seoSchema,
   hero: pageHeroSchema,
   emptyLabel: text,
+  countTemplate: activityCountTemplate,
+  ongoingTemplate: activityCountTemplate,
   detail: z.strictObject({
     breadcrumbLabel: text,
     yearLabel: text,

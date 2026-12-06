@@ -46,8 +46,10 @@ const currentMembers = sortPositionedMembers(
     .map((member) => ({ member, position: getLatestMemberPosition(member) }))
     .filter(({ position }) => position.year === latestYear),
 );
-const leaders = currentMembers.filter(({ position }) => position.level === "leadership");
-const others = currentMembers.filter(({ position }) => position.level !== "leadership");
+const orderedMembers = [
+  ...currentMembers.filter(({ position }) => position.level === "leadership"),
+  ...currentMembers.filter(({ position }) => position.level !== "leadership"),
+];
 const memberCount = people.countTemplate.replace("{count}", String(currentMembers.length));
 ---
 
@@ -180,59 +182,27 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
         </nav>
       </header>
 
-      <div class:list={["people__body", { "people__body--no-lead": leaders.length === 0 }]}>
-        {leaders.length > 0 && (
-          <ul class="people__leads" role="list">
-            {leaders.map(({ member, position }) => (
-              <li>
-                <a class="person person--lead" href={`/people/${member.id}/`}>
-                  <span class:list={["person__avatar", { "person__avatar--placeholder": !member.data.photo }]} aria-hidden="true">
-                    {member.data.photo ? (
-                      <img src={member.data.photo} alt="" loading="lazy" decoding="async" />
-                    ) : (
-                      <span>{getMemberMonogram(member)}</span>
-                    )}
-                  </span>
-                  <span class="person__text">
-                    <span class="person__role">{position.role}</span>
-                    <strong>{member.data.name}</strong>
-                    <span class="person__name-en" lang="en">{member.data.nameEn}</span>
-                  </span>
-                  <span class="person__arrow" aria-hidden="true">
-                    <svg viewBox="0 0 20 20">
-                      <path d="M2 10h15M11 4l6 6-6 6" fill="none" stroke="currentColor"></path>
-                    </svg>
-                  </span>
-                  {member.data.interests.length > 0 && (
-                    <ul class="person__interests" role="list" aria-label={accessibility.memberInterestsLabel}>
-                      {member.data.interests.map((interest) => <li>{interest}</li>)}
-                    </ul>
-                  )}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-        <ul class="people__grid" role="list">
-          {others.map(({ member, position }) => (
-            <li>
-              <a class="person" href={`/people/${member.id}/`}>
-                <span class:list={["person__avatar", { "person__avatar--placeholder": !member.data.photo }]} aria-hidden="true">
-                  {member.data.photo ? (
-                    <img src={member.data.photo} alt="" loading="lazy" decoding="async" />
-                  ) : (
-                    <span>{getMemberMonogram(member)}</span>
-                  )}
+      <ul class="people__grid" role="list">
+        {orderedMembers.map(({ member, position }) => (
+          <li>
+            <a class="person" href={`/people/${member.id}/`}>
+              <span class:list={["person__avatar", { "person__avatar--placeholder": !member.data.photo }]} aria-hidden="true">
+                {member.data.photo ? (
+                  <img src={member.data.photo} alt="" loading="lazy" decoding="async" />
+                ) : (
+                  <span>{getMemberMonogram(member)}</span>
+                )}
+              </span>
+              <span class="person__text">
+                <strong>{member.data.name}</strong>
+                <span class:list={["person__role", { "person__role--lead": position.level === "leadership" }]}>
+                  {position.role}
                 </span>
-                <span class="person__text">
-                  <strong>{member.data.name}</strong>
-                  <span class="person__role">{position.role}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -442,6 +412,7 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
   }
 
   .news {
+    padding-block: clamp(2rem, 3.5vw, 3rem);
     background: var(--white);
   }
 
@@ -499,7 +470,12 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
   }
 
   .people {
+    padding-block: clamp(2rem, 3.5vw, 3rem);
     background: var(--paper);
+  }
+
+  .people .home-section__header {
+    margin-bottom: clamp(1.25rem, 2vw, 1.75rem);
   }
 
   .people--white {
@@ -512,26 +488,11 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
     font-weight: 500;
   }
 
-  .people__body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-    gap: 0 clamp(2rem, 4vw, 4rem);
-    border-top: 1px solid var(--ink);
-  }
-
-  .people__body--no-lead {
-    grid-template-columns: 1fr;
-  }
-
-  .people__leads {
-    display: grid;
-    align-content: start;
-  }
-
   .people__grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
     column-gap: 1.5rem;
+    border-top: 1px solid var(--ink);
   }
 
   .person {
@@ -589,78 +550,20 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
     line-height: 1.3;
   }
 
-  .person__role,
-  .person__name-en {
+  .person__role {
     color: var(--muted);
     font-size: 0.8rem;
     line-height: 1.35;
   }
 
-  .person--lead {
-    display: grid;
-    padding-block: 1.25rem;
-    grid-template-columns: 4.5rem minmax(0, 1fr) 2.25rem;
-    align-items: center;
-    gap: 1rem 1.1rem;
-  }
-
-  .person__arrow {
-    display: grid;
-    width: 2.25rem;
-    aspect-ratio: 1;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    place-items: center;
-    transition:
-      color 200ms ease,
-      background 200ms ease,
-      border-color 200ms ease;
-  }
-
-  .person__arrow svg {
-    width: 0.9rem;
-  }
-
-  .person--lead:hover .person__arrow {
-    border-color: var(--ink);
-    color: var(--white);
-    background: var(--ink);
-  }
-
-  .person__interests {
-    display: flex;
-    grid-column: 1 / -1;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .person__interests li {
-    padding: 0.3rem 0.6rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    color: var(--muted);
-    font-size: 0.8rem;
-    font-weight: 500;
-  }
-
-  .person--lead .person__avatar {
-    width: 4.5rem;
-    font-size: 1.15rem;
-  }
-
-  .person--lead strong {
-    font-size: 1.35rem;
-  }
-
-  .person--lead .person__role {
-    color: var(--ink);
+  .person__role--lead {
+    color: var(--accent);
     font-weight: 600;
   }
 
   @media (max-width: 60rem) {
     .activity-spotlight,
-    .news__inner,
-    .people__body {
+    .news__inner {
       grid-template-columns: 1fr;
     }
   }

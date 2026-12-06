@@ -199,7 +199,7 @@ const memberCountByYear = new Map(
   }
 
   .year-switcher button[aria-pressed="true"] {
-    border-bottom-color: var(--ink);
+    border-bottom-color: var(--accent);
     color: var(--ink);
   }
 
@@ -243,6 +243,11 @@ const memberCountByYear = new Map(
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
     column-gap: clamp(1.5rem, 2.5vw, 2.5rem);
+  }
+
+  .org-chart__leadership {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr));
+    max-width: 42rem;
   }
 
   .org-chart__empty {

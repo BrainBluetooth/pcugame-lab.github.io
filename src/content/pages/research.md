@@ -13,6 +13,8 @@ hero:
   description: "구성원이 진행하는 연구의 질문, 방법과 결과를 소개합니다."
 
 emptyLabel: "등록된 연구가 없습니다."
+countTemplate: "전체 {count}건"
+ongoingTemplate: "진행 중 {count}건"
 detail:
   breadcrumbLabel: "Research"
   yearLabel: "Year"

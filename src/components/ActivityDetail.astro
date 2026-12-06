@@ -1,6 +1,7 @@
 ---
 import { render } from "astro:content";
 import ActivityParticipants from "./ActivityParticipants.astro";
+import ExternalArrow from "./ExternalArrow.astro";
 import PageToc from "./PageToc.astro";
 import ProjectVisual from "./ProjectVisual.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -67,9 +68,7 @@ const keywordsLabel = project.collection === "research"
                     rel="noreferrer"
                   >
                     {label}
-                    <svg viewBox="0 0 12 12" aria-hidden="true">
-                      <path d="M2.5 9.5l7-7m-5 0h5v5" fill="none" stroke="currentColor" stroke-width="1.25" />
-                    </svg>
+                    <ExternalArrow />
                   </a>
                 ))}
               </div>
@@ -329,12 +328,6 @@ const keywordsLabel = project.collection === "research"
 
   .project-detail__link:focus-visible {
     outline-color: var(--white);
-  }
-
-  .project-detail__link svg {
-    width: 0.75rem;
-    flex: none;
-    color: var(--accent-dark);
   }
 
   .project-detail__visual {

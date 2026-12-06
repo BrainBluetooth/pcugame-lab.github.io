@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ActivityList from "../../components/ActivityList.astro";
+import ExternalArrow from "../../components/ExternalArrow.astro";
 import { getMembers, getMemberActivities, getPageContent } from "../../lib/content";
 import { getMemberMonogram } from "../../lib/member-monogram";
 export async function getStaticPaths() {
@@ -14,6 +15,11 @@ const [{Content}, activities, {data: content}] = await Promise.all([
   render(member), getMemberActivities(member.id), getPageContent("people"),
 ]);
 const history = [...data.positions].sort((a, b) => b.year - a.year);
+const profileLinks = [
+  { href: data.github, label: content.memberLinks.github, external: true },
+  { href: data.website, label: content.memberLinks.website, external: true },
+  { href: data.email ? `mailto:${data.email}` : undefined, label: content.memberLinks.email, external: false },
+].filter(({ href }) => href);
 // 참여한 활동이 있는 종류만 보여 줍니다.
 const groups = (["research", "projects"] as const)
   .map((kind) => ({
@@ -39,11 +45,18 @@ const groups = (["research", "projects"] as const)
           {data.interests.length > 0 && (
             <ul class="profile__tags" role="list">{data.interests.map((interest) => <li>{interest}</li>)}</ul>
           )}
-          <ul class="profile__links" role="list">
-            {data.github && <li><a href={data.github} target="_blank" rel="noreferrer">{content.memberLinks.github}</a></li>}
-            {data.website && <li><a href={data.website} target="_blank" rel="noreferrer">{content.memberLinks.website}</a></li>}
-            {data.email && <li><a href={`mailto:${data.email}`}>{content.memberLinks.email}</a></li>}
-          </ul>
+          {profileLinks.length > 0 && (
+            <ul class="profile__links" role="list">
+              {profileLinks.map(({ href, label, external }) => (
+                <li>
+                  <a href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}>
+                    {label}
+                    <ExternalArrow />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
           <h2 class="profile__history-title">{content.profile.historyLabel}</h2>
           <ul class="profile__history" role="list">
             {history.map((position) => <li><strong>{position.year}</strong><span lang="en">{position.role}</span><span lang="en">{position.group}</span></li>)}
@@ -101,11 +114,16 @@ const groups = (["research", "projects"] as const)
     align-items: start;
   }
 
-  img,
+  .profile__intro > img,
   .profile__monogram {
     width: 100%;
     aspect-ratio: 3 / 4;
     object-fit: cover;
+  }
+
+  .profile__intro > img {
+    border: 1px solid var(--line-dark);
+    background: #141414;
   }
 
   .profile__monogram {
@@ -164,15 +182,31 @@ const groups = (["research", "projects"] as const)
     display: flex;
     margin-top: 0.75rem;
     flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    font-size: 0.9rem;
-    font-weight: 600;
+    gap: 0.55rem;
   }
 
   .profile__links a {
     display: inline-flex;
     min-height: 2.25rem;
+    padding: 0.45rem 0.85rem;
     align-items: center;
+    gap: 0.45rem;
+    border: 1px solid var(--line-dark);
+    background: rgb(255 255 255 / 3%);
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .profile__links a:hover {
+    border-color: var(--accent-dark);
+    background: rgb(255 255 255 / 8%);
+  }
+
+  .profile__links a:focus-visible {
+    outline-color: var(--white);
   }
 
   .profile__history-title {
@@ -218,7 +252,7 @@ const groups = (["research", "projects"] as const)
       grid-template-columns: 1fr;
     }
 
-    img,
+    .profile__intro > img,
     .profile__monogram {
       max-width: 11rem;
     }

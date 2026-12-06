@@ -44,10 +44,11 @@ footer:
   navigationLabel: "바로가기"
   connectLabel: "참여·문의"
   githubLabel: "GitHub"
+  peopleContactLabel: "구성원 연락처"
   # {year}와 {shortName}은 빌드할 때 실제 값으로 교체됩니다.
   copyrightTemplate: "© {year} {shortName}"
   tagline: "Researching the core of fun."
-  backToTopLabel: "맨 위로 ↑"
+  backToTopLabel: "맨 위로"
   backToTopAriaLabel: "페이지 맨 위로 이동"
 
 # 화면에는 보이지 않지만 스크린 리더가 읽는 공통 문구
