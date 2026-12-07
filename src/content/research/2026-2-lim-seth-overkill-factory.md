@@ -2,7 +2,6 @@
 title: "물량 디펜스게임의 최적화"
 titleEn: "Optimizing a Large-Scale Defense Game"
 summary: "2026학년도 2학기 연구과제. Unity 게임 Overkill Factory에서 포탑의 표적 탐색과 적의 이동 경로 저장 비용을 비교했습니다."
-code: "R—09"
 year: "2026"
 phase: "Ongoing"
 members:
