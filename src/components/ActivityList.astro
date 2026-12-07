@@ -21,7 +21,7 @@ const Heading = `h${headingLevel}` as "h2" | "h3";
   {items.map((entry) => (
     <li class="activity-row">
       <div class="activity-row__thumb">
-        <ProjectVisual visual={entry.data.visual} label={entry.data.code} cover={entry.data.cover} />
+        <ProjectVisual visual={entry.data.visual} label={entry.collection === "projects" ? entry.data.code : entry.data.title} cover={entry.data.cover} />
       </div>
       <div class="activity-row__main">
         <Heading class="activity-row__title">

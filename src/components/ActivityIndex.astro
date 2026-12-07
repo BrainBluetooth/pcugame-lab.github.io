@@ -33,7 +33,7 @@ const ongoingCount = activities.filter(({ data }) => data.phase.toLowerCase() ==
           <ul class="activity-grid" role="list">
             {activities.map(({ id, collection, data, participants }) => (
               <li class="activity-card">
-                <ProjectVisual visual={data.visual} label={data.code} cover={data.cover} />
+                <ProjectVisual visual={data.visual} label={collection === "projects" ? data.code : data.title} cover={data.cover} />
                 <div class="activity-card__body">
                   <div class="activity-card__meta">
                     <span>{data.year}</span>

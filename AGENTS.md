@@ -23,11 +23,26 @@
 
 변경한 파일과 차이를 확인하고, 콘텐츠나 코드 변경은 `npm run validate`로 검증한다. 커밋 요청을 받으면 같은 목적의 파일만 골라 담고 무엇을 바꿨는지 드러나는 짧은 메시지를 쓴다. 이미 작업 중이던 다른 사람의 수정은 섞지 않는다. 푸시 요청까지 받으면 대상 브랜치를 확인해 반영하고 결과를 알려 준다.
 
+커밋 메시지 끝에 빈 줄을 두고 실제로 기여한 에이전트마다 `Co-authored-by`를 한 줄씩 적는다. 에이전트가 이미 커밋의 작성자나 공동 작성자로 기록돼 있으면 중복해서 적지 않는다.
+
+| 에이전트 | 공동 작성자로 적을 때의 예시 | GitHub에 표시되는 계정 |
+| --- | --- | --- |
+| OpenAI Codex | `Co-authored-by: Codex <noreply@openai.com>` | `codex` |
+| Claude Code | `Co-authored-by: Claude <noreply@anthropic.com>` | `claude` |
+| GitHub Copilot | `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>` | `Copilot` |
+| Grok Build (GitHub Cloud Agent) | `Co-authored-by: Grok Build <cursoragent@cursor.com>` | `cursoragent` ([공식 커밋 계정 안내](https://docs.grok.com/build/agents-window/cloud-agent/security-network#commit-author)) |
+| Google Antigravity | 사용할 공동 작성자 이메일을 확인한 뒤 `Antigravity` 이름으로 적는다. | 전용 계정 미확인 |
+
+Google의 GitHub 앱이 직접 기여한 커밋에는 각 앱의 계정이 표시된다. 기존 사례로는 [Gemini Code Assist의 `gemini-code-assist[bot]`](https://github.com/GoogleCloudSamples/client-library-samples/commit/e7aef4af8918adc439fe7cb2f45ea0158a2ca58f)과 [Jules의 `google-labs-jules[bot]`](https://github.com/BasedHardware/omi/commit/ee19799b346dbea4a3a18245ae3bc3c1029e5269)이 있다.
+
+표에 없는 에이전트는 `Co-authored-by: 에이전트 이름 <이메일>` 형식으로 자기 이름과 공식 커밋 주소를 적는다. 주소가 불분명하면 사용자에게 확인한다.
+
 ## 작업 중 지킬 사항
 
 - **콘텐츠를 화면 코드에 직접 입력하지 않는다.** 구성원은 `src/content/members/`, 프로젝트는 `src/content/projects/`, 연구는 `src/content/research/`의 Markdown 파일에 작성한다. 한 항목을 등록하기 위해 홈이나 목록 컴포넌트에 같은 내용을 다시 적지 않는다.
 - **참여자를 이름으로 연결하지 않는다.** 활동 파일의 `members`에는 등록된 구성원 ID를 적는다. 개인 프로필에 참여 작품 목록을 따로 작성하지 않는다. 구성원 파일명을 바꿀 때는 해당 ID를 참조하는 활동과 개인 페이지 링크도 함께 수정한다.
 - **확인되지 않은 정보를 공개하지 않는다.** 참여자, 역할, 연구 결과, 연락처를 추측해서 채우거나 다른 구성원의 프로필을 복사한 뒤 사진·연락처를 그대로 두지 않는다.
 - **PNG 원본이나 기준을 초과한 이미지를 커밋하지 않는다.** 새로 추가하거나 교체하는 래스터 이미지는 파일당 1 MiB 이하로 준비한다. 긴 변은 구성원 사진 1200px, 그 밖의 이미지 2048px 이하로 줄인다. 후속 커밋에서 원본을 삭제해도 이전 커밋에는 남으므로 처음 커밋하기 전에 변환한다.
+- **동영상은 YouTube 같은 외부 동영상 플랫폼에 올리고 홈페이지에 임베드한다.** 외부 임베드를 사용할 수 없는 불가피한 경우에만 동영상 파일을 홈페이지 저장소에 직접 업로드한다.
 - **검사 실패를 우회하지 않는다.** 이미지 검사를 건너뛰려고 Git 훅을 끄거나, 잘못된 참여자 참조를 통과시키려고 검증 코드를 완화하지 않는다. 오류가 난 원본을 수정하고 `npm run validate`로 확인한다.
 - **생성 파일을 수정하거나 강제로 추가하지 않는다.** `dist/`, `.astro/`, `node_modules/`에서 홈페이지를 고치면 다음 빌드나 설치 때 변경 사항이 사라질 수 있다. 해당 소스나 의존성 설정을 수정한다.

@@ -12,6 +12,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const projectCode = project.collection === "projects" ? project.data.code : undefined;
 const { links = [] } = project.data;
 const { Content, headings } = await render(project);
 const [projects, { data: content }, { data: siteContent }] = await Promise.all([
@@ -32,8 +33,7 @@ const keywordsLabel = project.collection === "research"
       <div class="container">
         <p class="project-detail__crumb">
           <a href={`/${project.collection}/`}>{content.detail.breadcrumbLabel}</a>
-          <span aria-hidden="true">/</span>
-          <span>{project.data.code}</span>
+          {projectCode && <><span aria-hidden="true">/</span><span>{projectCode}</span></>}
         </p>
 
         <div class="project-detail__title">
@@ -79,7 +79,7 @@ const keywordsLabel = project.collection === "research"
     </header>
 
     <div class:list={["project-detail__visual", "container", { "project-detail__visual--screenshot": project.data.cover }]}>
-      <ProjectVisual visual={project.data.visual} label={project.data.code} cover={project.data.cover} eager />
+      <ProjectVisual visual={project.data.visual} label={projectCode ?? project.data.title} cover={project.data.cover} eager />
     </div>
 
     <section class="project-detail__content section">
@@ -100,7 +100,7 @@ const keywordsLabel = project.collection === "research"
             href={`/${project.collection}/${nextProject.id}/`}
             aria-label={`${content.detail.nextAriaPrefix} ${nextProject.data.title}`}
           >
-            <span lang="en">{content.detail.nextLabel} / {nextProject.data.code}</span>
+            <span lang="en">{content.detail.nextLabel}{nextProject.collection === "projects" && ` / ${nextProject.data.code}`}</span>
             <strong>{nextProject.data.title}</strong>
             <svg viewBox="0 0 20 20" aria-hidden="true">
               <path d="M2 10h15M11 4l6 6-6 6" fill="none" stroke="currentColor"></path>

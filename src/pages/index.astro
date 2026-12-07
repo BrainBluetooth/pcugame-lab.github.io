@@ -94,7 +94,7 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
           <div class="activity-spotlight__visual">
             <ProjectVisual
               visual={featuredActivity.data.visual}
-              label={featuredActivity.data.code}
+              label={featuredActivity.collection === "projects" ? featuredActivity.data.code : featuredActivity.data.title}
               cover={featuredActivity.data.cover}
             />
           </div>

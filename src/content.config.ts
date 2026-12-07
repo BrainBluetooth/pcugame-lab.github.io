@@ -331,7 +331,6 @@ const activitySchema = z.strictObject({
   title: text,
   titleEn: text,
   summary: text,
-  code: text,
   members: z.array(text).min(1, "참여자는 한 명 이상 필요합니다."),
   year: text.regex(/^\d{4}$/, "연도는 네 자리 숫자여야 합니다."),
   phase: z.enum(["Ongoing", "Exploration", "Archive"]),
@@ -353,19 +352,21 @@ const activitySchema = z.strictObject({
     height: z.number().int().positive(),
   }).optional(),
   featured: z.boolean().default(false),
-  order: z.number().int().nonnegative().optional(),
 });
 
 const research = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/research" }),
   schema: activitySchema.extend({
-    code: text.regex(/^R—\d{2}$/, "연구 코드는 R—01 형식이어야 합니다."),
+    // Older submissions can still contain these retired fields.
+    code: z.unknown().optional(),
+    order: z.unknown().optional(),
   }),
 });
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
   schema: activitySchema.extend({
     code: text.regex(/^P—\d{2}$/, "프로젝트 코드는 P—01 형식이어야 합니다."),
+    order: z.number().int().nonnegative().optional(),
   }),
 });
 
