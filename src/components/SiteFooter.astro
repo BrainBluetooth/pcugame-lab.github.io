@@ -43,8 +43,19 @@ const copyright = footer.copyrightTemplate
           {footer.githubLabel}
           <ExternalArrow />
         </a>
-        <a href="/people/">{footer.peopleContactLabel}</a>
-        <small class="footer-links__note">{site.description}</small>
+        <a href={footer.departmentUrl} target="_blank" rel="noreferrer">
+          {footer.departmentLabel}
+          <ExternalArrow />
+        </a>
+        {
+          footer.contacts.map(({ label, email }) => (
+            <a class="footer-links__contact" href={`mailto:${email}`}>
+              <span>{label}</span>
+              {email}
+            </a>
+          ))
+        }
+        <small class="footer-links__note">{footer.locationNote}</small>
       </div>
     </div>
   </div>
@@ -145,6 +156,16 @@ const copyright = footer.copyrightTemplate
   .footer-links a span {
     color: var(--muted-dark);
     font-size: var(--text-label);
+  }
+
+  .footer-links__contact {
+    letter-spacing: 0.01em;
+    font-weight: 500;
+  }
+
+  .footer-links__contact span {
+    flex: none;
+    white-space: nowrap;
   }
 
   /* The lab name as a signature: quiet tone under the slogan, last word outlined. */

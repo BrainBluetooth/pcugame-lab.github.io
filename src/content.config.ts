@@ -75,7 +75,17 @@ const site = defineCollection({
       navigationLabel: text,
       connectLabel: text,
       githubLabel: text,
-      peopleContactLabel: text,
+      departmentLabel: text,
+      departmentUrl: z.url(),
+      contacts: z
+        .array(
+          z.strictObject({
+            label: text,
+            email: z.email(),
+          }),
+        )
+        .min(1),
+      locationNote: text,
       copyrightTemplate: text.refine(
         (value) => value.includes("{year}") && value.includes("{shortName}"),
         "저작권 문구에는 {year}와 {shortName}이 모두 필요합니다.",
@@ -91,6 +101,7 @@ const site = defineCollection({
       researchKeywordsLabel: text,
       participantsLabel: text,
       projectVisualSuffix: text,
+      emailCopiedLabel: text,
     }),
     wordmark: z.array(text).min(1),
     lab: z.strictObject({
@@ -157,6 +168,8 @@ const homePageSchema = z.strictObject({
   }),
 });
 
+const editorialIndex = text.regex(/^\d{2}$/, "순서 번호는 두 자리 숫자여야 합니다.");
+
 const aboutPageSchema = z.strictObject({
   page: z.literal("about"),
   seo: seoSchema,
@@ -164,6 +177,84 @@ const aboutPageSchema = z.strictObject({
   principles: z.strictObject({
     title: text,
   }),
+  process: z.strictObject({
+    title: text,
+    description: text,
+    steps: z.array(z.strictObject({
+      index: editorialIndex,
+      label: text,
+      title: text,
+      summary: text,
+    })).length(3),
+  }),
+  pillars: z.strictObject({
+    title: text,
+    items: z.array(z.strictObject({
+      index: editorialIndex,
+      title: text,
+      summary: text,
+    })).length(3),
+  }),
+  gallery: z.strictObject({
+    title: text,
+    description: text.optional(),
+    items: z.array(z.strictObject({
+      src: text.regex(/^\/images\//, "이미지 경로는 /images/... 형식이어야 합니다."),
+      alt: text,
+      caption: text.optional(),
+      width: z.number().int().positive(),
+      height: z.number().int().positive(),
+    })),
+  }).optional(),
+});
+
+const contactPageSchema = z.strictObject({
+  page: z.literal("contact"),
+  seo: seoSchema,
+  hero: pageHeroSchema,
+  overview: z.strictObject({
+    title: text,
+    description: text,
+    items: z.array(factSchema).min(1),
+    contacts: z.array(z.strictObject({
+      label: text,
+      email: z.email(),
+    })).min(1),
+    actions: z.array(z.strictObject({
+      label: text,
+      href: text,
+    })).min(1),
+  }),
+  recruitment: z.strictObject({
+    title: text,
+    description: text,
+    seekingTitle: text,
+    seeking: z.array(text).min(1),
+    stepsTitle: text,
+    steps: z.array(z.strictObject({
+      step: text.regex(/^\d{2}$/, "단계 번호는 두 자리 숫자여야 합니다."),
+      title: text,
+      description: text,
+    })).length(3),
+  }),
+  location: z.strictObject({
+    title: text,
+    place: text,
+    address: text,
+    mapTitle: text,
+    embedUrl: z.url({ protocol: /^https$/ }),
+    links: z.array(z.strictObject({
+      label: text,
+      href: z.url({ protocol: /^https$/ }),
+    })).min(1),
+  }),
+  faq: z.strictObject({
+    title: text,
+    items: z.array(z.strictObject({
+      question: text,
+      answer: text,
+    })).min(1),
+  }).optional(),
 });
 
 const activityCountTemplate = text.refine(
@@ -231,6 +322,7 @@ const pages = defineCollection({
     researchPageSchema,
     projectsPageSchema,
     peoplePageSchema,
+    contactPageSchema,
     notFoundPageSchema,
   ]),
 });

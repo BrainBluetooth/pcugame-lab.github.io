@@ -24,6 +24,9 @@ site:
     - href: "/people/"
       label: "구성원"
       index: "04"
+    - href: "/contact/"
+      label: "문의"
+      index: "05"
 
 # 모든 페이지 상단의 공통 헤더
 header:
@@ -44,7 +47,14 @@ footer:
   navigationLabel: "바로가기"
   connectLabel: "참여·문의"
   githubLabel: "GitHub"
-  peopleContactLabel: "구성원 연락처"
+  departmentLabel: "배재대 게임공학과"
+  departmentUrl: "https://hakgwa.pcu.ac.kr/game"
+  contacts:
+    - label: "랩실장"
+      email: "2188037@pcu.ac.kr"
+    - label: "학과장"
+      email: "ysshime@pcu.ac.kr"
+  locationNote: "배재대학교 정보과학관(C관) 302호"
   # {year}와 {shortName}은 빌드할 때 실제 값으로 교체됩니다.
   copyrightTemplate: "© {year} {shortName}"
   tagline: "Researching the core of fun."
@@ -60,6 +70,7 @@ accessibility:
   researchKeywordsLabel: "연구 키워드"
   participantsLabel: "참여자"
   projectVisualSuffix: "추상 그래픽"
+  emailCopiedLabel: "이메일이 복사되었습니다!"
 
 # 푸터 하단에 서명처럼 작게 표시되는 이름 (마지막 단어는 윤곽선으로 표시됩니다)
 wordmark:
@@ -91,15 +102,15 @@ lab:
     title: "함께 연구하기"
     description: "배재대학교 게임공학과에서 재미의 핵심을 함께 탐구하고 직접 만들 구성원과 협업 문의를 환영합니다."
     items:
-      - label: "소속"
-        value: "배재대학교 게임공학과"
-      - label: "관심 분야"
-        value: "게임 디자인 · 플레이어 경험 · 게임 공학 · 프로그래밍"
-      - label: "문의"
-        value: "GitHub 또는 구성원 페이지의 연락처를 통해 문의할 수 있습니다."
+      - label: "위치"
+        value: "배재대학교 정보과학관(C관) 302호"
+      - label: "연구 관점"
+        value: "게임 · 재미 · 창작 · 예술 · 공학"
+      - label: "모집 대상"
+        value: "배재대학교 게임공학과 재학생 (문의: 2188037@pcu.ac.kr)"
     primaryAction:
-      label: "구성원 연락처 보기"
-      href: "/people/"
+      label: "참여·문의 안내 보기"
+      href: "/contact/"
     secondaryAction:
       label: "LCL GitHub 열기"
       href: "https://github.com/pcugame-lab"
