@@ -15,6 +15,7 @@ const requiredFiles = [
   "pages/research.md",
   "pages/projects.md",
   "pages/people.md",
+  "pages/contact.md",
   "pages/404.md",
 ];
 
@@ -116,8 +117,19 @@ for (const file of markdownFiles) {
     }
   }
 
-  if (relativePath === "pages/about.md" && !body) {
-    errors.push(`${relativePath}: 연구실 소개 본문이 비어 있습니다.`);
+  if (relativePath === "pages/about.md") {
+    if (frontmatter.process?.steps?.length !== 3 || frontmatter.pillars?.items?.length !== 3) {
+      errors.push(`${relativePath}: 연구 순환 단계와 연구실 소개 항목을 각각 세 개 작성해야 합니다.`);
+    }
+    for (const photo of Array.isArray(frontmatter.gallery?.items) ? frontmatter.gallery.items : []) {
+      const src = photo?.src;
+      if (typeof src !== "string" || !src.startsWith("/images/")) continue;
+      try {
+        await access(path.join(projectRoot, "public", src.slice(1)));
+      } catch {
+        errors.push(`${relativePath}: 갤러리 사진 파일 ${src}을(를) 찾을 수 없습니다.`);
+      }
+    }
   }
 
   const kind = relativePath.split("/")[0];
