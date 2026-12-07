@@ -41,7 +41,7 @@ export const defaultMemberSortPolicy = {
   rolePriorities: [
     {
       key: "director",
-      aliases: ["연구실장", "Lab Director", "Director"],
+      aliases: ["연구실장", "Lab Director", "Lab Manager", "Director"],
     },
     {
       key: "deputy-director",
@@ -107,7 +107,9 @@ export function createPositionedMemberComparator(
   };
 }
 
-export function getLatestMemberPosition(member: SortableMember) {
+export function getLatestMemberPosition<T extends MemberPosition>(member: {
+  data: { name: string; positions: readonly T[] };
+}): T {
   const [firstPosition, ...remainingPositions] = member.data.positions;
 
   if (!firstPosition) {

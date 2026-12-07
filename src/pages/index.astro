@@ -195,8 +195,8 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
               </span>
               <span class="person__text">
                 <strong>{member.data.name}</strong>
-                <span class:list={["person__role", { "person__role--lead": position.level === "leadership" }]}>
-                  {position.role}
+                <span class:list={["person__role", { "person__role--lead": position.level === "leadership" }]} lang="en">
+                  {position.role} · {position.group}
                 </span>
               </span>
             </a>
@@ -497,10 +497,10 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
 
   .person {
     display: flex;
-    min-height: 3.75rem;
+    min-height: 4.5rem;
     padding-block: 0.75rem;
     align-items: center;
-    gap: 0.85rem;
+    gap: 0.9rem;
     border-bottom: 1px solid var(--line);
     text-decoration: none;
   }
@@ -513,10 +513,10 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
   .person__avatar {
     display: grid;
     flex: none;
-    width: 2.5rem;
-    aspect-ratio: 1;
+    width: 3rem;
+    aspect-ratio: 4 / 5;
     border: 1px solid var(--line);
-    border-radius: 50%;
+    border-radius: 6px;
     color: var(--white);
     background: var(--white);
     place-items: center;
@@ -537,6 +537,7 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
     background: transparent;
     font-size: 0.85rem;
     font-weight: 600;
+    letter-spacing: 0.04em;
   }
 
   .person__text {
@@ -591,7 +592,7 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
     }
 
     .person__avatar {
-      width: 2.25rem;
+      width: 2.75rem;
     }
   }
 </style>

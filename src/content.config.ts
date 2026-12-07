@@ -383,7 +383,7 @@ const members = defineCollection({
         z.strictObject({
           year: z.number().int().min(2000).max(2100),
           role: text,
-          group: z.enum(["Undergraduate", "Graduate Student"]),
+          group: z.enum(["Undergraduate", "Graduate"]),
           level: z.enum(["leadership", "member"]).default("member"),
         }),
       )
