@@ -84,6 +84,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
       if (toast) {
         const message = toast.dataset.copyMessage ?? "";
         let hideTimer = 0;
+        let replayFrame = 0;
 
         const copyText = async (value: string) => {
           if (navigator.clipboard?.writeText) {
@@ -103,11 +104,31 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
 
         const showToast = () => {
           window.clearTimeout(hideTimer);
-          toast.textContent = message;
-          toast.classList.add("is-visible");
-          hideTimer = window.setTimeout(() => {
+          window.cancelAnimationFrame(replayFrame);
+
+          const startVisible = () => {
+            toast.textContent = message;
+            toast.classList.add("is-visible");
+            hideTimer = window.setTimeout(() => {
+              toast.classList.remove("is-visible");
+            }, 2200);
+          };
+
+          const isActive =
+            toast.classList.contains("is-visible") ||
+            Number.parseFloat(window.getComputedStyle(toast).opacity) > 0;
+
+          if (isActive) {
+            toast.classList.add("is-resetting");
             toast.classList.remove("is-visible");
-          }, 2200);
+            toast.textContent = "";
+            void toast.offsetWidth;
+            toast.classList.remove("is-resetting");
+            replayFrame = window.requestAnimationFrame(startVisible);
+            return;
+          }
+
+          startVisible();
         };
 
         document.addEventListener("click", async (event) => {
@@ -173,6 +194,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
         border-radius: 50%;
         background: var(--accent-dark);
         content: "";
+      }
+
+      .copy-toast.is-resetting {
+        transition: none;
       }
 
       .copy-toast.is-visible {

@@ -23,7 +23,7 @@ overview:
     - label: "연구 관점"
       value: "게임 · 재미 · 창작 · 예술 · 공학"
     - label: "합류 절차"
-      value: "문의/지원서 제출 → 간단한 면담(관심 분야 대화) → 합류"
+      value: "문의/지원서 제출 → 간단한 면담 → 합류"
   contacts:
     - label: "랩실장 이메일"
       email: "2188037@pcu.ac.kr"
