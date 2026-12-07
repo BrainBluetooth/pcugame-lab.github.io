@@ -49,7 +49,7 @@ for (const {url, nodes} of documents.values()) {
   }
   const kind = url === '/research/' ? 'research' : url === '/projects/' ? 'projects' : null;
   if (kind) {
-    for (const card of nodes.filter((node) => hasClass(node, 'project-card'))) {
+    for (const card of nodes.filter((node) => hasClass(node, 'activity-card'))) {
       const links = descendants(card).filter((node) => node.tagName === 'a').map((node) => attr(node, 'href'));
       if (links.some((href) => !href?.startsWith(`/${kind}/`) && !href?.startsWith('/people/'))) {
         errors.push(`${url}: 다른 유형의 활동 카드가 있습니다.`);

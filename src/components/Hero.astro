@@ -130,7 +130,7 @@ const isStacked = lines.length > 1;
   }
 
   .hero__orbit {
-    transform: translate(50%, -50%) rotate(-78deg);
+    transform: translate(50%, -50%) rotate(-128deg);
     animation: hero-orbit 56s linear infinite;
   }
 
@@ -142,25 +142,39 @@ const isStacked = lines.length > 1;
   }
 
   .hero__orbit::before {
-    inset: -1px;
-    border: 1.5px solid transparent;
-    border-top-color: var(--accent-dark);
-    opacity: 0.7;
+    inset: 0;
+    padding: 1px;
+    background: conic-gradient(
+      from 0deg,
+      rgb(108 146 255 / 70%) 0deg,
+      rgb(108 146 255 / 0%) 14deg,
+      transparent 295deg,
+      rgb(108 146 255 / 14%) 328deg,
+      rgb(108 146 255 / 75%) 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
   }
 
   .hero__orbit::after {
-    top: -4.5px;
+    top: -4px;
     left: 50%;
     width: 9px;
     height: 9px;
     margin-left: -4.5px;
     background: var(--accent-dark);
-    box-shadow: 0 0 14px 3px rgb(108 146 255 / 60%);
+    box-shadow: 0 0 12px 2px rgb(108 146 255 / 55%);
   }
 
   @keyframes hero-orbit {
-    from { transform: translate(50%, -50%) rotate(-78deg); }
-    to { transform: translate(50%, -50%) rotate(282deg); }
+    from { transform: translate(50%, -50%) rotate(-128deg); }
+    to { transform: translate(50%, -50%) rotate(232deg); }
   }
 
   .hero__titleblock,

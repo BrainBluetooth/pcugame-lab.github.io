@@ -140,30 +140,24 @@ const { data: content } = await getSiteContent();
     text-transform: uppercase;
   }
 
-  .project-visual--screenshot img {
-    transition: transform 500ms var(--ease-out);
-  }
-
-  :global(.activity-row:hover) .project-visual--screenshot img,
-  :global(.activity-spotlight:hover) .project-visual--screenshot img {
-    transform: scale(1.03);
-  }
-
   :global(a:hover) .project-visual--orbit .orbit-tilt,
   :global(.activity-row:hover) .project-visual--orbit .orbit-tilt,
-  :global(.activity-spotlight:hover) .project-visual--orbit .orbit-tilt {
+  :global(.activity-spotlight:hover) .project-visual--orbit .orbit-tilt,
+  :global(.activity-card:hover) .project-visual--orbit .orbit-tilt {
     transform: rotate(18deg);
   }
 
   :global(a:hover) .project-visual--grid rect,
   :global(.activity-row:hover) .project-visual--grid rect,
-  :global(.activity-spotlight:hover) .project-visual--grid rect {
+  :global(.activity-spotlight:hover) .project-visual--grid rect,
+  :global(.activity-card:hover) .project-visual--grid rect {
     transform: rotate(8deg) scale(0.88);
   }
 
   :global(a:hover) .project-visual--wave .wave-offset,
   :global(.activity-row:hover) .project-visual--wave .wave-offset,
-  :global(.activity-spotlight:hover) .project-visual--wave .wave-offset {
+  :global(.activity-spotlight:hover) .project-visual--wave .wave-offset,
+  :global(.activity-card:hover) .project-visual--wave .wave-offset {
     transform: translateY(-1.2rem);
   }
 
