@@ -515,9 +515,10 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
     flex: none;
     width: 2.5rem;
     aspect-ratio: 1;
+    border: 1px solid var(--line);
     border-radius: 50%;
     color: var(--white);
-    background: var(--ink);
+    background: var(--white);
     place-items: center;
     overflow: hidden;
   }
@@ -526,6 +527,7 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 20%;
   }
 
   /* No photo: a neutral outlined monogram, so it never reads as a photo. */
