@@ -12,6 +12,11 @@ tags:
   - "디펜스"
   - "성능 최적화"
 visual: "grid"
+cover:
+  src: "/images/research/overkill-factory-title.webp"
+  alt: "기지와 샌드웜이 마주한 Overkill Factory 타이틀 이미지"
+  width: 757
+  height: 426
 featured: false
 ---
 
