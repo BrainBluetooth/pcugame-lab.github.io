@@ -2,7 +2,6 @@
 title: "영화적 카메라 연출이 게임 환경에서 플레이어의 몰입도와 조작 경험에 미치는 영향"
 titleEn: "Cinematic Camera Direction, Player Immersion, and Control Experience in Game Environments"
 summary: "3인칭 3D 게임에서 카메라 각도에 따른 플레이어의 몰입도와 조작 경험을 비교했다."
-code: "R—06"
 year: "2026"
 phase: "Archive"
 members:

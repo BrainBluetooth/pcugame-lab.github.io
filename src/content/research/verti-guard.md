@@ -2,7 +2,6 @@
 title: "Verti-Guard: 데스크톱 1인칭 슈팅 게임의 사이버멀미 완화를 위한 주변부 모션큐 오버레이"
 titleEn: "Verti-Guard: A Camera-Motion-Driven Peripheral Motion-Cue Overlay for Cybersickness in Desktop First-Person Shooter Games"
 summary: "데스크톱 FPS 게임의 카메라 운동 데이터를 실시간으로 읽어 화면 가장자리에 반대 방향 모션큐를 표시하는 저지연 오버레이를 설계하고, 통제된 교차 실험으로 사이버멀미 완화 효과를 검증합니다."
-code: "R—07"
 year: "2026"
 phase: "Ongoing"
 members:
