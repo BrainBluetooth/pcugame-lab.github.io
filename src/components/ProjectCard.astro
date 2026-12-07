@@ -12,6 +12,7 @@ interface Props {
 const { project, index = 0 } = Astro.props;
 const { data: content } = await getSiteContent();
 const { data } = project;
+const projectCode = project.collection === "projects" ? project.data.code : undefined;
 ---
 
 <article class="project-card">
@@ -21,10 +22,10 @@ const { data } = project;
   >
     <div class="project-card__meta">
       <span>{String(index + 1).padStart(2, "0")}</span>
-      <span>{data.code}</span>
+      {projectCode && <span>{projectCode}</span>}
       <span>{data.phase}</span>
     </div>
-    <ProjectVisual visual={data.visual} label={data.code} cover={data.cover} />
+    <ProjectVisual visual={data.visual} label={projectCode ?? data.title} cover={data.cover} />
     <div class="project-card__body">
       <p>{data.titleEn}</p>
       <h3>{data.title}</h3>
@@ -50,9 +51,8 @@ const { data } = project;
   }
 
   .project-card__meta {
-    display: grid;
+    display: flex;
     padding-block: 0.85rem;
-    grid-template-columns: 1fr auto auto;
     gap: 1rem;
     border-top: 1px solid var(--line);
     color: var(--muted);
@@ -60,6 +60,10 @@ const { data } = project;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
+  }
+
+  .project-card__meta > :first-child {
+    margin-inline-end: auto;
   }
 
   .project-card__body {

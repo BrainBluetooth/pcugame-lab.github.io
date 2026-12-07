@@ -10,6 +10,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const projectCode = project.collection === "projects" ? project.data.code : undefined;
 const { Content } = await render(project);
 const [projects, { data: content }] = await Promise.all([
   getActivities(project.collection),
@@ -25,8 +26,7 @@ const nextProject = projects.length > 1 ? projects[(currentIndex + 1) % projects
       <div class="container">
         <div class="project-detail__crumb">
           <a href={`/${project.collection}/`}>{content.detail.breadcrumbLabel}</a>
-          <span>/</span>
-          <span>{project.data.code}</span>
+          {projectCode && <><span>/</span><span>{projectCode}</span></>}
         </div>
 
         <div class="project-detail__title">
@@ -34,7 +34,7 @@ const nextProject = projects.length > 1 ? projects[(currentIndex + 1) % projects
             <p>{project.data.titleEn}</p>
             <h1 data-fit-title>{project.data.title}</h1>
           </div>
-          <span>{project.data.code}</span>
+          {projectCode && <span>{projectCode}</span>}
         </div>
 
         <div class="project-detail__summary">
@@ -57,7 +57,7 @@ const nextProject = projects.length > 1 ? projects[(currentIndex + 1) % projects
     </header>
 
     <div class:list={["project-detail__visual", "container", { "project-detail__visual--screenshot": project.data.cover }]}>
-      <ProjectVisual visual={project.data.visual} label={project.data.code} cover={project.data.cover} />
+      <ProjectVisual visual={project.data.visual} label={projectCode ?? project.data.title} cover={project.data.cover} />
     </div>
 
     <section class="project-detail__content section">
@@ -83,7 +83,7 @@ const nextProject = projects.length > 1 ? projects[(currentIndex + 1) % projects
         aria-label={`${content.detail.nextAriaPrefix} ${nextProject.data.title}`}
       >
         <div class="container">
-          <span>{content.detail.nextLabel} / {nextProject.data.code}</span>
+          <span>{content.detail.nextLabel}{nextProject.collection === "projects" && ` / ${nextProject.data.code}`}</span>
           <strong>{nextProject.data.title}</strong>
           <i aria-hidden="true">→</i>
         </div>
