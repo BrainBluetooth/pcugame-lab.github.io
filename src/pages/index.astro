@@ -6,7 +6,7 @@ import ProjectVisual from "../components/ProjectVisual.astro";
 import PrinciplesList from "../components/PrinciplesList.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {
-  getFeaturedActivities,
+  getActivities,
   getPageContent,
   getSiteContent,
   getMembers,
@@ -20,8 +20,8 @@ import {
 const [siteContent, homeContent, research, projects, members] = await Promise.all([
   getSiteContent(),
   getPageContent("home"),
-  getFeaturedActivities("research"),
-  getFeaturedActivities("projects"),
+  getActivities("research"),
+  getActivities("projects"),
   getMembers(),
 ]);
 const { hero, method, activity, news, people } = homeContent.data;
@@ -32,8 +32,10 @@ const activities = [...research, ...projects]
   .map((entry, position) => ({ entry, position }))
   .sort((a, b) => b.entry.data.year.localeCompare(a.entry.data.year) || a.position - b.position)
   .map(({ entry }) => entry);
-const featuredActivity = activities.find((item) => Boolean(item.data.cover)) ?? activities[0];
-const otherActivities = activities.filter((item) => item !== featuredActivity);
+const latestActivityYear = activities[0]?.data.year;
+const candidates = activities.filter((item) => item.data.year === latestActivityYear);
+const listedActivities = activities.filter((item) => item.data.year === latestActivityYear || item.data.featured);
+const listLimit = 3;
 const typeLabels = { research: activity.researchLabel, projects: activity.projectLabel };
 const hasNews = news.items.length > 0;
 
@@ -89,8 +91,8 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
         </nav>
       </header>
 
-      {featuredActivity ? (
-        <article class="activity-spotlight">
+      {candidates.length ? candidates.map((featuredActivity, index) => (
+        <article class="activity-spotlight" data-spotlight hidden={index !== 0}>
           <div class="activity-spotlight__visual">
             <ProjectVisual
               visual={featuredActivity.data.visual}
@@ -129,10 +131,31 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
             </p>
           </div>
         </article>
-      ) : (
+      )) : (
         <p class="activity__empty">{activity.emptyLabel}</p>
       )}
-      {otherActivities.length > 0 && <ActivityList items={otherActivities} typeLabels={typeLabels} />}
+      {listedActivities.length > 1 && (
+        <ActivityList items={listedActivities} typeLabels={typeLabels} hiddenItem={candidates[0]} initialLimit={listLimit} />
+      )}
+      <script define:vars={{ listLimit }}>
+        {
+          const section = document.currentScript.closest("#activity");
+          const cards = section.querySelectorAll("[data-spotlight]");
+          if (cards.length) {
+            const selected = Math.floor(Math.random() * cards.length);
+            cards.forEach((card, index) => { card.hidden = index !== selected; });
+            const rows = Array.from(section.querySelectorAll(".activity-list > li"));
+            const pool = rows.filter((_, index) => index !== selected);
+            rows.forEach((row) => { row.hidden = true; });
+            for (let i = 0; i < listLimit && pool.length; i++) {
+              const pick = Math.floor(Math.random() * pool.length);
+              const [row] = pool.splice(pick, 1);
+              row.hidden = false;
+            }
+          }
+          section.dataset.selectionReady = "";
+        }
+      </script>
     </div>
   </section>
 
@@ -210,6 +233,13 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
 </BaseLayout>
 
 <style>
+  @media (scripting: enabled) {
+    #activity:not([data-selection-ready]) .activity-spotlight,
+    #activity:not([data-selection-ready]) :global(.activity-list) {
+      visibility: hidden;
+    }
+  }
+
   /* Calm home: the hero carries the only display type; sections share one title size. */
   .home-section__header {
     display: flex;
@@ -284,7 +314,11 @@ const memberCount = people.countTemplate.replace("{count}", String(currentMember
     border-bottom: 1px solid var(--line);
   }
 
-  .activity-spotlight + :global(.activity-list) {
+  .activity-spotlight[hidden] {
+    display: none;
+  }
+
+  .activity-spotlight ~ :global(.activity-list) {
     border-top: 0;
   }
 

@@ -24,7 +24,7 @@ hero:
 method:
   title: "재미를 만드는 세 가지 관점을 연결합니다."
 
-# 최근 활동: featured: true로 표시한 활동 중 하나를 대표로 소개합니다.
+# 최근 활동: 조회할 때마다 최신 연도의 연구·프로젝트 중 하나를 대표로 소개합니다.
 activity:
   title: "최근 활동"
   researchLabel: "연구"

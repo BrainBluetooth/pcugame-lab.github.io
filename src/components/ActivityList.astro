@@ -5,6 +5,8 @@ import { getSiteContent } from "../lib/content";
 
 interface Props {
   items: Activity[];
+  hiddenItem?: Activity;
+  initialLimit?: number;
   /** 목록 위에 있는 제목의 단계에 맞춰 항목 제목의 단계를 정합니다. */
   headingLevel?: 2 | 3;
   /** 연구와 프로젝트가 섞인 목록에서만 종류 이름을 보여 줍니다. */
@@ -12,14 +14,15 @@ interface Props {
   showTags?: boolean;
 }
 
-const { items, headingLevel = 3, typeLabels, showTags = false } = Astro.props;
+const { items, hiddenItem, initialLimit, headingLevel = 3, typeLabels, showTags = false } = Astro.props;
+const visibleItems = new Set(items.filter((entry) => entry !== hiddenItem).slice(0, initialLimit));
 const { accessibility } = (await getSiteContent()).data;
 const Heading = `h${headingLevel}` as "h2" | "h3";
 ---
 
 <ol class="activity-list" role="list">
   {items.map((entry) => (
-    <li class="activity-row">
+    <li class="activity-row" hidden={!visibleItems.has(entry)}>
       <div class="activity-row__thumb">
         <ProjectVisual visual={entry.data.visual} label={entry.collection === "projects" ? entry.data.code : entry.data.title} cover={entry.data.cover} />
       </div>
@@ -79,6 +82,10 @@ const Heading = `h${headingLevel}` as "h2" | "h3";
 
   .activity-row:hover {
     background: rgb(5 5 5 / 3%);
+  }
+
+  .activity-row[hidden] {
+    display: none;
   }
 
   /* 썸네일: 표지 이미지가 있으면 표지, 없으면 활동의 선 그림을 씁니다. */
