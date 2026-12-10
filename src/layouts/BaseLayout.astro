@@ -18,6 +18,9 @@ const {
 
 const documentTitle = title ? `${title} — ${site.shortName}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
+const peoplePreview = canonical.pathname.startsWith("/people/")
+  ? new URL("/images/people-preview.jpg", canonical)
+  : undefined;
 ---
 
 <!doctype html>
@@ -35,7 +38,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    {peoplePreview && <>
+      <meta property="og:image" content={peoplePreview.href} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content="LCL 구성원들의 프로필 사진 모음" />
+      <meta name="twitter:image" content={peoplePreview.href} />
+    </>}
+    <meta name="twitter:card" content={peoplePreview ? "summary_large_image" : "summary"} />
     <title>{documentTitle}</title>
     <script is:inline>
       (() => {
