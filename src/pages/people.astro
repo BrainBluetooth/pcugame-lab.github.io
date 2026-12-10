@@ -24,14 +24,28 @@ const positionHistory = renderedMembers.flatMap(
       position,
     })),
 );
-const leadershipPositions = sortPositionedMembers(
-  positionHistory.filter(
-    ({ position }) => position.level === "leadership",
-  ),
-);
-const memberPositions = sortPositionedMembers(
-  positionHistory.filter(({ position }) => position.level === "member"),
-);
+const sortedPositions = sortPositionedMembers(positionHistory);
+const sections = [
+  {
+    label: content.facultyLabel,
+    kind: "faculty",
+    positions: sortedPositions.filter(({ position }) => position.group === "Faculty"),
+  },
+  {
+    label: content.leadershipLabel,
+    kind: "leadership",
+    positions: sortedPositions.filter(
+      ({ position }) => position.group !== "Faculty" && position.level === "leadership",
+    ),
+  },
+  {
+    label: content.membersLabel,
+    kind: "members",
+    positions: sortedPositions.filter(
+      ({ position }) => position.group !== "Faculty" && position.level === "member",
+    ),
+  },
+];
 const availableYears = [
   ...new Set(positionHistory.map(({ position }) => position.year)),
 ].sort((a, b) => b - a);
@@ -79,32 +93,24 @@ const memberCountByYear = new Map(
         </div>
       </header>
 
-      <div
-        class="org-chart"
-        data-org-chart
-        data-has-director={leadershipPositions.some(
-          ({ position }) => position.year === initialYear,
-        )}
-        data-has-members={memberPositions.some(
-          ({ position }) => position.year === initialYear,
-        )}
-      >
+      <div class="org-chart" data-org-chart>
         <p class="org-chart__status" aria-live="polite">
           <span><span data-org-active-year>{initialYear}</span>{content.statusYearSuffix}</span>
           <span><span data-org-count>{memberCountByYear.get(initialYear)}</span>{content.statusCountSuffix}</span>
         </p>
 
-        <p class="org-chart__level org-chart__level--leadership" lang="en">
-          {content.leadershipLabel}
-        </p>
-        <div class="org-chart__grid org-chart__leadership">
-          {
-            leadershipPositions.map(
-              ({ member, Content, position }) => (
+        {sections.map(({ label, kind, positions }) => (
+          <section
+            class="org-chart__section"
+            data-org-section
+            hidden={!positions.some(({ position }) => position.year === initialYear)}
+          >
+            <h3 class="org-chart__level" lang="en">{label}</h3>
+            <div class:list={["org-chart__grid", `org-chart__${kind}`]}>
+              {positions.map(({ member, Content, position }) => (
                 <div
                   class="org-chart__node"
                   data-org-member
-                  data-org-type="director"
                   data-org-year={position.year}
                   hidden={position.year !== initialYear}
                 >
@@ -112,42 +118,15 @@ const memberCountByYear = new Map(
                     member={member}
                     role={position.role}
                     group={position.group}
-                    lead
+                    lead={position.level === "leadership"}
                   >
                     <Content />
                   </MemberCard>
                 </div>
-              ),
-            )
-          }
-        </div>
-
-        <p class="org-chart__level org-chart__level--members" lang="en">
-          {content.membersLabel}
-        </p>
-        <div class="org-chart__grid org-chart__members">
-          {
-            memberPositions.map(
-              ({ member, Content, position }) => (
-                <div
-                  class="org-chart__node"
-                  data-org-member
-                  data-org-type="member"
-                  data-org-year={position.year}
-                  hidden={position.year !== initialYear}
-                >
-                  <MemberCard
-                    member={member}
-                    role={position.role}
-                    group={position.group}
-                  >
-                    <Content />
-                  </MemberCard>
-                </div>
-              ),
-            )
-          }
-        </div>
+              ))}
+            </div>
+          </section>
+        ))}
 
         <p class="org-chart__empty" data-org-empty hidden>
           {content.emptyLabel}
@@ -235,7 +214,7 @@ const memberCountByYear = new Map(
     font-weight: 600;
   }
 
-  .org-chart__level--members {
+  .org-chart__section:not([hidden]) ~ .org-chart__section {
     margin-top: clamp(2.5rem, 4vw, 3.5rem);
   }
 
@@ -243,6 +222,10 @@ const memberCountByYear = new Map(
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
     column-gap: clamp(1.5rem, 2.5vw, 2.5rem);
+  }
+
+  .org-chart__faculty {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
   }
 
   .org-chart__leadership {
@@ -257,17 +240,6 @@ const memberCountByYear = new Map(
     color: var(--muted);
   }
 
-  .org-chart[data-has-director="false"] .org-chart__level--leadership,
-  .org-chart[data-has-director="false"] .org-chart__leadership,
-  .org-chart[data-has-members="false"] .org-chart__level--members,
-  .org-chart[data-has-members="false"] .org-chart__members {
-    display: none;
-  }
-
-  /* 연구실장이 없는 해에는 구성원 목록을 위로 붙입니다. */
-  .org-chart[data-has-director="false"] .org-chart__level--members {
-    margin-top: 0;
-  }
 </style>
 
 <script>
@@ -280,6 +252,7 @@ const memberCountByYear = new Map(
     const memberNodes = Array.from(
       chart.querySelectorAll<HTMLElement>("[data-org-member]"),
     );
+    const sections = chart.querySelectorAll<HTMLElement>("[data-org-section]");
     const activeYear = chart.querySelector<HTMLElement>(
       "[data-org-active-year]",
     );
@@ -288,18 +261,12 @@ const memberCountByYear = new Map(
 
     const showYear = (year: string, updateUrl = false) => {
       let count = 0;
-      let directorCount = 0;
-      let memberCount = 0;
 
       memberNodes.forEach((node) => {
         const isVisible = node.dataset.orgYear === year;
         node.hidden = !isVisible;
 
-        if (isVisible) {
-          count += 1;
-          if (node.dataset.orgType === "director") directorCount += 1;
-          if (node.dataset.orgType === "member") memberCount += 1;
-        }
+        if (isVisible) count += 1;
       });
 
       yearButtons.forEach((button) => {
@@ -309,8 +276,9 @@ const memberCountByYear = new Map(
         );
       });
 
-      chart.dataset.hasDirector = String(directorCount > 0);
-      chart.dataset.hasMembers = String(memberCount > 0);
+      sections.forEach((section) => {
+        section.hidden = !section.querySelector("[data-org-member]:not([hidden])");
+      });
       if (activeYear) activeYear.textContent = year;
       if (activeCount) activeCount.textContent = String(count);
       if (emptyState) emptyState.hidden = count > 0;

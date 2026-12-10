@@ -289,6 +289,7 @@ const peoplePageSchema = z.strictObject({
   yearCountSuffix: text,
   statusYearSuffix: text,
   statusCountSuffix: text,
+  facultyLabel: text,
   leadershipLabel: text,
   membersLabel: text,
   emptyLabel: text,
@@ -382,8 +383,9 @@ const members = defineCollection({
       .array(
         z.strictObject({
           year: z.number().int().min(2000).max(2100),
+          order: z.number().int().nonnegative().optional(),
           role: text,
-          group: z.enum(["Undergraduate", "Graduate"]),
+          group: z.enum(["Undergraduate", "Graduate", "Faculty"]),
           level: z.enum(["leadership", "member"]).default("member"),
         }),
       )
